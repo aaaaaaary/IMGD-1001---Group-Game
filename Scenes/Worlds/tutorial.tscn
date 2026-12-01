@@ -217,7 +217,6 @@ tile_map_data = PackedByteArray("AAAjADoAAAAFAAcAAAAjADsAAAAFAAcAAAAlADoAAAAFAAc
 tile_set = SubResource("TileSet_8tn5n")
 
 [node name="Background" type="TileMapLayer" parent="." unique_id=1495292031]
-visible = false
 light_mask = 2
 visibility_layer = 2
 y_sort_enabled = true
