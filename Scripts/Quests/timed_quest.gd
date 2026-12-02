@@ -1,5 +1,7 @@
 class_name TimedQuest extends QuestManager
+
 @onready var game_manager: Node = %GameManager
+@onready var dialogue_manager: CanvasLayer = %DialogueManager
 
 func start_quest() -> void:
 	if get_tree().get_node_count_in_group("CurrentQuest") == 0:
@@ -11,12 +13,14 @@ func start_quest() -> void:
 				QuestBox.visible = true
 				QuestTitle.text = quest_name
 				QuestDescription.text = quest_description
+			#else:
+			#	dialogue_manager.start_dialogue([]);
 
 
 func restart_quest() -> void:
 	if quest_status == QuestStatus.started:
 		quest_status = QuestStatus.available
-		QuestDescription.text = "Your time ran out! Go back to restart the quest."
+		QuestDescription.text = "Your time ran out! Go back to restart the quest or find a new quest."
 		remove_from_group("CurrentQuest")
 
 

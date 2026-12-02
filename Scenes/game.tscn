@@ -15,7 +15,7 @@
 [ext_resource type="Script" uid="uid://bxdoyr2fusda7" path="res://Scripts/Quests/fetch_quest.gd" id="14_nnt18"]
 [ext_resource type="Script" uid="uid://xova73lg2gyk" path="res://Scripts/Quests/timed_quest.gd" id="15_nb51f"]
 [ext_resource type="Script" uid="uid://b5wrieclagthc" path="res://Scripts/Quests/q_tutorial2.gd" id="15_nnt18"]
-[ext_resource type="PackedScene" uid="uid://dlc5h53clp3op" path="res://Scenes/Obstacles/TESTslime.tscn" id="16_nnt18"]
+[ext_resource type="PackedScene" uid="uid://dlc5h53clp3op" path="res://Scenes/Obstacles/slime.tscn" id="16_nnt18"]
 [ext_resource type="FontFile" uid="uid://40rsfcxo42rm" path="res://Assets/fonts/PixelifySans-Bold.ttf" id="18_exi56"]
 [ext_resource type="Texture2D" uid="uid://denmr44hjdeo" path="res://Assets/sprites/slime_green.png" id="19_7t8sx"]
 [ext_resource type="Script" uid="uid://yyyf7opmwrj7" path="res://Scripts/Dialogue/dialogue_choices.gd" id="19_mg4q0"]
