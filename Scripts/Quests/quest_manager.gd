@@ -5,9 +5,6 @@ class_name QuestManager extends Node2D
 @onready var QuestTitle: Label = %HUD/Quest/QuestTitle
 @onready var QuestDescription: Label = %HUD/Quest/QuestDescription
 
-#@onready var QuestTitle: Label = GameManager.get_node("Quest/QuestTitle")
-#@onready var QuestDescription: Label = GameManager.get_node("Quest/QuestDescription")
-#@onready var QuestBox: CanvasLayer = GameManager.get_node("Quest")
 
 @export_group("Quest Settings")
 @export var quest_name: String

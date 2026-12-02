@@ -1,0 +1,225 @@
+[gd_scene format=4 uid="uid://cseogbtr8fyjl"]
+
+[ext_resource type="Script" uid="uid://dodmy6o21s0bn" path="res://Scripts/game_manager.gd" id="1_lsa5t"]
+[ext_resource type="Texture2D" uid="uid://c4k430e7mkdd8" path="res://Assets/sprites/world1_tileset.png" id="2_a5qwf"]
+[ext_resource type="PackedScene" uid="uid://dbssv3yx2xxja" path="res://Scenes/player.tscn" id="3_6pb4i"]
+[ext_resource type="Script" uid="uid://c00t50la8nvh7" path="res://Scripts/Quests/q_template.gd" id="4_a1se2"]
+[ext_resource type="Script" uid="uid://daykebhejb22g" path="res://Scripts/Dialogue/dialogue_manager.gd" id="4_i0u3b"]
+[ext_resource type="Texture2D" uid="uid://docrl0lgf7rg6" path="res://Assets/sprites/quest_spritesheet.png" id="5_6csgu"]
+[ext_resource type="FontFile" uid="uid://dcxbe8n68won6" path="res://Assets/fonts/PixelifySans-Regular.ttf" id="5_qrjjn"]
+[ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="6_a1se2"]
+[ext_resource type="Script" uid="uid://bxdoyr2fusda7" path="res://Scripts/Quests/fetch_quest.gd" id="6_tftl2"]
+[ext_resource type="FontFile" uid="uid://0vgtjh4nnnvw" path="res://Assets/fonts/PixelOperator8.ttf" id="7_x4qpj"]
+[ext_resource type="PackedScene" uid="uid://b2bsmmo3cm6qn" path="res://Scenes/HUD Elements/dialogue_choices.tscn" id="8_ftdgs"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a1se2"]
+texture = ExtResource("2_a5qwf")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+5:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:1/0 = 0
+2:1/0 = 0
+3:1/0 = 0
+5:1/0 = 0
+0:2/0 = 0
+0:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+0:3/0 = 0
+0:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:3/0 = 0
+2:3/0 = 0
+0:4/0 = 0
+2:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+2:6/0 = 0
+2:6/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:7/0 = 0
+2:7/0 = 0
+2:7/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:8/0 = 0
+0:9/0 = 0
+0:10/0 = 0
+0:11/0 = 0
+0:12/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_6csgu"]
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_a1se2")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bnc7t"]
+size = Vector2(14, 17)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tftl2"]
+font = ExtResource("5_qrjjn")
+font_size = 32
+
+[node name="World1" type="Node2D" unique_id=1154047431]
+
+[node name="GameManager" type="Node" parent="." unique_id=1982772792]
+unique_name_in_owner = true
+script = ExtResource("1_lsa5t")
+
+[node name="Foreground" type="TileMapLayer" parent="." unique_id=1693385455]
+top_level = true
+z_index = 2
+y_sort_enabled = true
+position = Vector2(420, -1271)
+tile_map_data = PackedByteArray("AADn/0kAAAAAAAEAAADo/0kAAAAAAAEAAADp/0kAAAAAAAEAAADq/0kAAAAAAAEAAADr/0kAAAAAAAEAAADs/0kAAAAAAAEAAADt/0kAAAAAAAEAAADu/0kAAAAAAAEAAADv/0kAAAAAAAEAAADw/0kAAAAAAAEAAADx/0kAAAAAAAEAAADy/0kAAAAAAAEAAADz/0kAAAAAAAEAAAD0/0kAAAAAAAEAAAD1/0kAAAAAAAEAAAD2/0kAAAAAAAEAAAD3/0kAAAAAAAEAAAD4/0kAAAAAAAEAAAD5/0kAAAAAAAEAAAD6/0kAAAAAAAEAAAD7/0kAAAAAAAEAAAD8/0kAAAAAAAEAAAD9/0kAAAAAAAEAAAD+/0kAAAAAAAEAAAD//0kAAAAAAAEAAAAAAEkAAAAAAAEAAAABAEkAAAAAAAEAAAACAEkAAAAAAAEAAAADAEkAAAAAAAEAAAAEAEkAAAAAAAEAAAAFAEkAAAAAAAEAAAAGAEkAAAAAAAEAAAAHAEkAAAAAAAEAAAAIAEkAAAAAAAEAAAAJAEkAAAAAAAEAAAAKAEkAAAAAAAEAAAALAEkAAAAAAAEAAAAMAEkAAAAAAAEAAAANAEkAAAAAAAEAAAAOAEkAAAAAAAEAAAAPAEkAAAAAAAEAAAAQAEkAAAAAAAEAAAARAEkAAAAAAAEAAAASAEkAAAAAAAEAAAATAEkAAAAAAAEAAAAUAEkAAAAAAAEAAAAVAEkAAAAAAAEAAAAWAEkAAAAAAAEAAAAXAEkAAAAAAAEAAAAYAEkAAAAAAAEAAAAZAEkAAAAAAAEAAAAaAEkAAAAAAAEAAAAbAEkAAAAAAAEAAAAcAEkAAAAAAAEAAAAdAEkAAAAAAAEAAAAeAEkAAAAAAAEAAAAfAEkAAAAAAAEAAAAgAEkAAAAAAAEAAAAhAEkAAAAAAAEAAAAiAEkAAAAAAAEAAAAjAEkAAAAAAAEAAAAkAEkAAAAAAAEAAAAlAEkAAAAAAAEAAAAmAEkAAAAAAAEAAAAnAEkAAAAAAAEAAAAoAEkAAAAAAAEAAAApAEkAAAAAAAEAAAAqAEkAAAAAAAEAAAArAEkAAAAAAAEAAAAsAEkAAAAAAAEAAAA=")
+tile_set = SubResource("TileSet_6csgu")
+
+[node name="Player" parent="." unique_id=77615461 instance=ExtResource("3_6pb4i")]
+z_index = 5
+position = Vector2(140, -137)
+
+[node name="Platforms" type="Node" parent="." unique_id=728479257]
+
+[node name="Enemies" type="Node" parent="." unique_id=1908614288]
+
+[node name="Coins" type="Node" parent="." unique_id=1691634873]
+
+[node name="Text" type="Node" parent="." unique_id=339998068]
+
+[node name="NPCs" type="Node" parent="." unique_id=983473091]
+
+[node name="TemplateQuest" type="Area2D" parent="NPCs" unique_id=1453487998 node_paths=PackedStringArray("quest")]
+z_index = 4
+position = Vector2(234, -107)
+script = ExtResource("4_a1se2")
+quest = NodePath("Quest")
+
+[node name="Sprite2D" type="Sprite2D" parent="NPCs/TemplateQuest" unique_id=348313055]
+position = Vector2(13, -2)
+texture = ExtResource("5_6csgu")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1, 4, 14, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/TemplateQuest" unique_id=2103865060]
+position = Vector2(13, -2.5)
+shape = SubResource("RectangleShape2D_bnc7t")
+
+[node name="Quest" type="Node2D" parent="NPCs/TemplateQuest" unique_id=1761939392]
+position = Vector2(12.5, -2.5)
+script = ExtResource("6_tftl2")
+quest_name = "Placeholder"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+reputation = 1
+metadata/_custom_type_script = "uid://bxdoyr2fusda7"
+
+[node name="SpawnPoint" type="Marker2D" parent="NPCs/TemplateQuest" unique_id=1916635972]
+position = Vector2(52, -2)
+
+[node name="RepLabel" type="Label" parent="NPCs/TemplateQuest" unique_id=1143738651]
+offset_left = 3.0
+offset_top = -27.0
+offset_right = 23.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("7_x4qpj")
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueChoices" parent="NPCs/TemplateQuest" unique_id=412279029 instance=ExtResource("8_ftdgs")]
+visible = false
+
+[node name="Baker" type="Area2D" parent="NPCs" unique_id=304917267]
+z_index = 4
+position = Vector2(452, -107)
+
+[node name="Sprite2D" type="Sprite2D" parent="NPCs/Baker" unique_id=76215020]
+position = Vector2(13, -4)
+texture = ExtResource("5_6csgu")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2, 48, 14, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Baker" unique_id=1314278257]
+position = Vector2(13, -4.5)
+shape = SubResource("RectangleShape2D_bnc7t")
+
+[node name="Quest" type="Node2D" parent="NPCs/Baker" unique_id=1561256846]
+position = Vector2(12.5, -2.5)
+script = ExtResource("6_tftl2")
+quest_name = "Placeholder"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+reputation = 1
+metadata/_custom_type_script = "uid://bxdoyr2fusda7"
+
+[node name="SpawnPoint" type="Marker2D" parent="NPCs/Baker" unique_id=1581683479]
+position = Vector2(52, -2)
+
+[node name="RepLabel" type="Label" parent="NPCs/Baker" unique_id=2098828735]
+offset_left = 3.0
+offset_top = -27.0
+offset_right = 23.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("7_x4qpj")
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueChoices" parent="NPCs/Baker" unique_id=1535353860 instance=ExtResource("8_ftdgs")]
+visible = false
+
+[node name="DialogueManager" type="CanvasLayer" parent="." unique_id=195363067]
+unique_name_in_owner = true
+process_mode = 3
+script = ExtResource("4_i0u3b")
+
+[node name="DialogueBox" type="Control" parent="DialogueManager" unique_id=237445113]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+metadata/_edit_use_anchors_ = true
+
+[node name="ColorRect" type="ColorRect" parent="DialogueManager/DialogueBox" unique_id=1604294844]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5)
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueText" type="Label" parent="DialogueManager/DialogueBox" unique_id=1887087093]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0140625
+anchor_top = 0.095
+anchor_right = 0.9859375
+anchor_bottom = 0.905
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "This is the dialogue text."
+label_settings = SubResource("LabelSettings_tftl2")
+autowrap_mode = 3
+metadata/_edit_use_anchors_ = true
+
+[node name="HUD" parent="." unique_id=912362738 instance=ExtResource("6_a1se2")]
+unique_name_in_owner = true
+
+[connection signal="body_entered" from="NPCs/TemplateQuest" to="NPCs/TemplateQuest" method="_on_body_entered"]
+[connection signal="SELECTED" from="NPCs/TemplateQuest/DialogueChoices" to="NPCs/TemplateQuest" method="_on_dialogue_choices_selected"]
+[connection signal="body_entered" from="NPCs/Baker" to="NPCs/Baker" method="_on_body_entered"]
+[connection signal="SELECTED" from="NPCs/Baker/DialogueChoices" to="NPCs/Baker" method="_on_dialogue_choices_selected"]
