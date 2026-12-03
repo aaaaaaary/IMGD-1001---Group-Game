@@ -36,21 +36,27 @@ offset_bottom = 1036.0
 theme_override_constants/paragraph_separation = 8
 theme_override_fonts/normal_font = ExtResource("2_xdwxp")
 theme_override_font_sizes/normal_font_size = 48
-text = "Version 1.0
-> Added Main Menu
-> Added Credits page
-> Added Version Notes
-> Added Splash Screen
+text = "Version 1.4
+> Updated Tutorial Design
+> Began Implementing Main World (unfinished)
+> Added Teleport between Tutorial and Main World
+> Updated Quest Sprite Sheet
+> Created 4 new Quests (unfinished)
+> Began Designing Final World
+> Fixed Version Notes Layput
+> Updated Credits
 
-Version 1.1
-> Updated Movement: Double Jump
-> Updated Movement: Dash
-> Added SFX: Jump, Death, and Run
-> Added Health Node to Player
+Version 1.3
+> Fixed Timed Quest Bug
+> Implemented Tutorial Level
 > Created Tutorial Quest
-> Created Placeholder UI
-> Added Tutorial World (not implemented yet)
-> Added static Sprite Sheets (not implemented yet)
+> Created Dialogue System
+> Updated HUD
+> Updated Character Animations: Dash
+> Updated Character Animations: Death
+> Fixed SFX and Music Looping
+> Created Quest Sprite Sheet
+> Added Dash Cooldown
 
 Version 1.2
 > Created Tutorial Timer Quest
@@ -64,16 +70,20 @@ Version 1.2
 > Updated Tutorial Map (not implemeted yet)
 > Began First World Design
 
-Version 1.3
->Fixed Timed Quest Bug
-> Implemented Tutorial Level
+Version 1.1
+> Updated Movement: Double Jump
+> Updated Movement: Dash
+> Added SFX: Jump, Death, and Run
+> Added Health Node to Player
 > Created Tutorial Quest
-> Created Dialogue System
-> Updated HUD
-> Updated Character Animations: Dash
-> Updated Character Animations: Death
-> Fixed SFX and Music Looping
-> Created Quest Sprite Sheet
-> Added Dash Cooldown"
+> Created Placeholder UI
+> Added Tutorial World (not implemented yet)
+> Added static Sprite Sheets (not implemented yet)
+
+Version 1.0
+> Added Main Menu
+> Added Credits page
+> Added Version Notes
+> Added Splash Screen"
 
 [connection signal="pressed" from="BackHomeButton" to="." method="_on_back_home_button_pressed"]
