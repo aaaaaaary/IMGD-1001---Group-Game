@@ -11,9 +11,14 @@
 [ext_resource type="FontFile" uid="uid://0vgtjh4nnnvw" path="res://Assets/fonts/PixelOperator8.ttf" id="9_esrfl"]
 [ext_resource type="PackedScene" uid="uid://b2bsmmo3cm6qn" path="res://Scenes/HUD Elements/dialogue_choices.tscn" id="10_ne3j1"]
 [ext_resource type="Script" uid="uid://de8jh8d05yf17" path="res://Scripts/Quests/q_baker.gd" id="11_1pq2e"]
+[ext_resource type="Script" uid="uid://dplrts7ghaokj" path="res://Scripts/Quests/q_miner.gd" id="11_akiqv"]
+[ext_resource type="Script" uid="uid://css7anlnv8n13" path="res://Scripts/Quests/q_witch.gd" id="11_c3x7a"]
 [ext_resource type="Script" uid="uid://daykebhejb22g" path="res://Scripts/Dialogue/dialogue_manager.gd" id="12_p7mtr"]
+[ext_resource type="Script" uid="uid://tlsbg2hbit87" path="res://Scripts/Quests/q_snail.gd" id="13_1gvc2"]
 [ext_resource type="FontFile" uid="uid://dcxbe8n68won6" path="res://Assets/fonts/PixelifySans-Regular.ttf" id="13_sqlpy"]
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="14_wdqcm"]
+[ext_resource type="PackedScene" uid="uid://b5qdrgf2lh8r5" path="res://Scenes/Items/portal.tscn" id="18_jmy8i"]
+[ext_resource type="Script" uid="uid://cafpqfei5386n" path="res://Scripts/Portals/portal_to_tut.gd" id="19_esrfl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_be5si"]
 texture = ExtResource("1_rro2w")
@@ -136,7 +141,7 @@ texture = ExtResource("1_rro2w")
 sources/0 = SubResource("TileSetAtlasSource_4pmag")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_04v7f"]
-size = Vector2(14, 17)
+size = Vector2(18, 17)
 
 [sub_resource type="LabelSettings" id="LabelSettings_eqppl"]
 font = ExtResource("13_sqlpy")
@@ -179,7 +184,13 @@ tile_set = SubResource("TileSet_8tn5n")
 
 [node name="Player" parent="." unique_id=77615461 instance=ExtResource("4_akiqv")]
 z_index = 5
-position = Vector2(1870, -1785)
+position = Vector2(1280, -1775)
+
+[node name="Portals" type="Node" parent="." unique_id=402579071]
+
+[node name="ToTutorial" parent="Portals" unique_id=2144811362 instance=ExtResource("18_jmy8i")]
+position = Vector2(1086, -1764)
+script = ExtResource("19_esrfl")
 
 [node name="Platforms" type="Node" parent="." unique_id=792381195]
 
@@ -193,7 +204,7 @@ position = Vector2(1870, -1785)
 
 [node name="TemplateQuest" type="Area2D" parent="NPCs" unique_id=390099820 node_paths=PackedStringArray("quest", "quest_timed")]
 z_index = 4
-position = Vector2(1964, -1755)
+position = Vector2(1593, -1786)
 script = ExtResource("5_1gvc2")
 quest = NodePath("FetchQuest")
 quest_timed = NodePath("TimedQuest")
@@ -219,6 +230,7 @@ reputation = 1
 metadata/_custom_type_script = "uid://bxdoyr2fusda7"
 
 [node name="TimedQuest" type="Node2D" parent="NPCs/TemplateQuest" unique_id=794643738]
+position = Vector2(13, -2)
 script = ExtResource("8_jmy8i")
 quest_name = "Placeholder"
 quest_description = "Placeholder"
@@ -246,9 +258,54 @@ metadata/_edit_use_anchors_ = true
 [node name="DialogueChoices" parent="NPCs/TemplateQuest" unique_id=412279029 instance=ExtResource("10_ne3j1")]
 visible = false
 
+[node name="Miner" type="Area2D" parent="NPCs" unique_id=1051953403 node_paths=PackedStringArray("quest")]
+z_index = 4
+position = Vector2(2025, -1754)
+script = ExtResource("11_akiqv")
+quest = NodePath("PickaxeQuest")
+
+[node name="Sprite2D" type="Sprite2D" parent="NPCs/Miner" unique_id=677829959]
+position = Vector2(13, -3)
+texture = ExtResource("6_c3x7a")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(2, 34, 12, 14)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Miner" unique_id=732911702]
+position = Vector2(13, -3)
+shape = SubResource("RectangleShape2D_04v7f")
+
+[node name="PickaxeQuest" type="Node2D" parent="NPCs/Miner" unique_id=878983568]
+position = Vector2(12.5, -3.5)
+script = ExtResource("7_3s48o")
+quest_name = "Placeholder"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+reputation_requirement = 1
+reputation = 3
+metadata/_custom_type_script = "uid://bxdoyr2fusda7"
+
+[node name="SpawnPoint" type="Marker2D" parent="NPCs/Miner" unique_id=1896562277]
+position = Vector2(52, -2)
+
+[node name="RepLabel" type="Label" parent="NPCs/Miner" unique_id=1483994219]
+offset_left = 3.0
+offset_top = -27.0
+offset_right = 23.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("9_esrfl")
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueChoices" parent="NPCs/Miner" unique_id=1056104544 instance=ExtResource("10_ne3j1")]
+visible = false
+
 [node name="Baker" type="Area2D" parent="NPCs" unique_id=1962924915 node_paths=PackedStringArray("flower_quest", "sugar_quest", "milk_quest")]
 z_index = 4
-position = Vector2(2182, -1755)
+position = Vector2(1792, -1770)
 script = ExtResource("11_1pq2e")
 flower_quest = NodePath("FlowerQuest")
 sugar_quest = NodePath("SugarQuest")
@@ -271,7 +328,7 @@ script = ExtResource("7_3s48o")
 quest_name = "Flour or Flower?"
 quest_description = "Find the.. flower? \\nFind the yellow flower."
 reached_goal_text = "Bring the flower back to the baker."
-reputation_requirement = 1
+reputation_requirement = 2
 reputation = 1
 metadata/_custom_type_script = "uid://bxdoyr2fusda7"
 
@@ -279,24 +336,26 @@ metadata/_custom_type_script = "uid://bxdoyr2fusda7"
 position = Vector2(52, -2)
 
 [node name="SugarQuest" type="Node2D" parent="NPCs/Baker" unique_id=567914319]
+position = Vector2(14, -3)
 script = ExtResource("7_3s48o")
 quest_name = "Sugar!!"
-quest_description = "Placeholder"
-reached_goal_text = "Placeholder"
-reputation_requirement = 2
-reputation = 1
+quest_description = "Find some sap around a tree."
+reached_goal_text = "Bring the sap to the baker."
+reputation_requirement = 3
+reputation = 2
 metadata/_custom_type_script = "uid://bxdoyr2fusda7"
 
 [node name="SugarSpawnPoint" type="Marker2D" parent="NPCs/Baker" unique_id=1747371393]
 position = Vector2(81, -2)
 
 [node name="MilkQuest" type="Node2D" parent="NPCs/Baker" unique_id=1446802010]
+position = Vector2(14, -3)
 script = ExtResource("8_jmy8i")
 quest_name = "Before it expires!"
-quest_description = "Placeholder"
-reached_goal_text = "Placeholer"
+quest_description = "Find and return the cow the to baker before the time runs out."
+reached_goal_text = "Return the cow the to baker before the time runs out."
 reputation_requirement = 3
-reputation = 1
+reputation = 2
 metadata/_custom_type_script = "uid://xova73lg2gyk"
 
 [node name="MilkSpawnPoint" type="Marker2D" parent="NPCs/Baker" unique_id=1911210088]
@@ -318,6 +377,98 @@ vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="DialogueChoices" parent="NPCs/Baker" unique_id=687953340 instance=ExtResource("10_ne3j1")]
+visible = false
+
+[node name="Snail" type="Area2D" parent="NPCs" unique_id=1384422821 node_paths=PackedStringArray("quest")]
+z_index = 4
+position = Vector2(2188, -1754)
+script = ExtResource("13_1gvc2")
+quest = NodePath("RaceQuest")
+
+[node name="Sprite2D" type="Sprite2D" parent="NPCs/Snail" unique_id=627160779]
+position = Vector2(13, -2)
+texture = ExtResource("6_c3x7a")
+region_enabled = true
+region_rect = Rect2(0, 68, 16, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Snail" unique_id=1791296766]
+position = Vector2(13, -2.5)
+shape = SubResource("RectangleShape2D_04v7f")
+
+[node name="RaceQuest" type="Node2D" parent="NPCs/Snail" unique_id=1377073708]
+position = Vector2(13, -2)
+script = ExtResource("8_jmy8i")
+quest_name = "New PB"
+quest_description = "Beat the snail's personal best by reaching the flag before the time runs out."
+reached_goal_text = "You beat the snail's personal best! Return to the snail to brag."
+reputation_requirement = 1
+reputation = 1
+metadata/_custom_type_script = "uid://xova73lg2gyk"
+
+[node name="Timer" type="Timer" parent="NPCs/Snail" unique_id=1733555633]
+wait_time = 25.0
+
+[node name="SpawnPoint" type="Marker2D" parent="NPCs/Snail" unique_id=1146332788]
+position = Vector2(52, -2)
+
+[node name="RepLabel" type="Label" parent="NPCs/Snail" unique_id=1972004378]
+offset_left = 3.0
+offset_top = -27.0
+offset_right = 23.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("9_esrfl")
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueChoices" parent="NPCs/Snail" unique_id=1739525939 instance=ExtResource("10_ne3j1")]
+visible = false
+
+[node name="Witch" type="Area2D" parent="NPCs" unique_id=208172482 node_paths=PackedStringArray("quest")]
+z_index = 4
+position = Vector2(2333, -1770)
+script = ExtResource("11_c3x7a")
+quest = NodePath("RecipeQuest")
+
+[node name="Sprite2D" type="Sprite2D" parent="NPCs/Witch" unique_id=340386964]
+position = Vector2(13, -4)
+texture = ExtResource("6_c3x7a")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 80, 16, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Witch" unique_id=1488334333]
+position = Vector2(13, -4.5)
+shape = SubResource("RectangleShape2D_04v7f")
+
+[node name="RecipeQuest" type="Node2D" parent="NPCs/Witch" unique_id=1946594626]
+position = Vector2(12.5, -2.5)
+script = ExtResource("7_3s48o")
+quest_name = "Placeholder"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+reputation_requirement = 10
+reputation = 5
+metadata/_custom_type_script = "uid://bxdoyr2fusda7"
+
+[node name="SpawnPoint" type="Marker2D" parent="NPCs/Witch" unique_id=675768872]
+position = Vector2(52, -2)
+
+[node name="RepLabel" type="Label" parent="NPCs/Witch" unique_id=1315905822]
+offset_left = 3.0
+offset_top = -27.0
+offset_right = 23.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("9_esrfl")
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueChoices" parent="NPCs/Witch" unique_id=1025720860 instance=ExtResource("10_ne3j1")]
 visible = false
 
 [node name="DialogueManager" type="CanvasLayer" parent="." unique_id=565307031]
@@ -355,18 +506,26 @@ anchor_right = 0.9859375
 anchor_bottom = 0.905
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("13_sqlpy")
+theme_override_font_sizes/font_size = 40
 text = "This is the dialogue text."
 label_settings = SubResource("LabelSettings_eqppl")
 autowrap_mode = 3
-metadata/_edit_use_anchors_ = true
 
 [node name="HUD" parent="." unique_id=912362738 instance=ExtResource("14_wdqcm")]
 unique_name_in_owner = true
 
+[connection signal="body_entered" from="Portals/ToTutorial" to="Portals/ToTutorial" method="_on_body_entered"]
 [connection signal="body_entered" from="NPCs/TemplateQuest" to="NPCs/TemplateQuest" method="_on_body_entered"]
 [connection signal="timeout" from="NPCs/TemplateQuest/Timer" to="NPCs/TemplateQuest" method="_on_timer_timeout"]
 [connection signal="SELECTED" from="NPCs/TemplateQuest/DialogueChoices" to="NPCs/TemplateQuest" method="_on_dialogue_choices_selected"]
+[connection signal="body_entered" from="NPCs/Miner" to="NPCs/Miner" method="_on_body_entered"]
+[connection signal="SELECTED" from="NPCs/Miner/DialogueChoices" to="NPCs/Miner" method="_on_dialogue_choices_selected"]
 [connection signal="body_entered" from="NPCs/Baker" to="NPCs/Baker" method="_on_body_entered"]
 [connection signal="timeout" from="NPCs/Baker/MilkTimer" to="NPCs/Baker" method="_on_milk_timer_timeout"]
 [connection signal="SELECTED" from="NPCs/Baker/DialogueChoices" to="NPCs/Baker" method="_on_dialogue_choices_selected"]
+[connection signal="body_entered" from="NPCs/Snail" to="NPCs/Snail" method="_on_body_entered"]
+[connection signal="timeout" from="NPCs/Snail/Timer" to="NPCs/Snail" method="_on_timer_timeout"]
+[connection signal="SELECTED" from="NPCs/Snail/DialogueChoices" to="NPCs/Snail" method="_on_dialogue_choices_selected"]
+[connection signal="body_entered" from="NPCs/Witch" to="NPCs/Witch" method="_on_body_entered"]
+[connection signal="SELECTED" from="NPCs/Witch/DialogueChoices" to="NPCs/Witch" method="_on_dialogue_choices_selected"]

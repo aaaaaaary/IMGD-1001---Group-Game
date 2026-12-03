@@ -23,12 +23,12 @@ var flower_start: Array[String] = ["Meeow meow! Mew meow meeeow. Meow? (Hi there
 var flower_complete: Array[String] = ["Meeeeoooowww!! (Thank you!)", " MEwo, meow mew meow. (I'll need some more ingredients, come back later.)"]
 
 # sugar dialogue
-var sugar_start: Array[String] = ["placeholder"]
-var sugar_complete: Array[String] = ["placeholder"]
+var sugar_start: Array[String] = ["Mew meoow! (Now for sugar!)", "Meow meooow meeeow. (I heard that the inside of trees are sugar.)", "Mew meew! (Go get me some!)"]
+var sugar_complete: Array[String] = ["Meeeow! (Thanks!)", "Meeoow meooow, meeow. (Now I need one last thing.)"]
 
 # milk dialogue
-var milk_start: Array[String] = ["placeholder"]
-var milk_complete: Array[String] = ["placeholder"]
+var milk_start: Array[String] = ["Mewo meeow meeeow meeow. (Last ingredient is milk.)", "Meeow mew meow. (I want it straight from the source.)", "MEWO! Mew meooew moew! (QUICK! Go get it before it expires!)"]
+var milk_complete: Array[String] = ["MEOW! Meoow meow meeeeow! (YAY! I can bake my cake now!)"]
 
 
 #var dialogue_start: Array[String] = ["placeholder"]
@@ -46,28 +46,29 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Player"):
 		
-		if current_quest.quest_status == current_quest.QuestStatus.available:
+		if GameState.reputation >= current_quest.reputation_requirement:
+			if current_quest.quest_status == current_quest.QuestStatus.available:
+					if quest_stage == 1:
+						dialogue_manager.start_dialogue(flower_start)
+					if quest_stage == 2:
+						dialogue_manager.start_dialogue(sugar_start)
+					if quest_stage == 3:
+						dialogue_manager.start_dialogue(milk_start)
+					await dialogue_manager.get_node("DialogueBox").visibility_changed
+					get_tree().paused = true;
+					dialogue_choices.visible = true;
+					dialogue_choices.set_choices(choices)
+					
+			if current_quest.quest_status == current_quest.QuestStatus.reached_goal:
 				if quest_stage == 1:
-					dialogue_manager.start_dialogue(flower_start)
+						dialogue_manager.start_dialogue(flower_complete)
 				if quest_stage == 2:
-					dialogue_manager.start_dialogue(sugar_start)
+					dialogue_manager.start_dialogue(sugar_complete)
 				if quest_stage == 3:
-					dialogue_manager.start_dialogue(milk_start)
-				await dialogue_manager.get_node("DialogueBox").visibility_changed
-				get_tree().paused = true;
-				dialogue_choices.visible = true;
-				dialogue_choices.set_choices(choices)
-				
-		if current_quest.quest_status == current_quest.QuestStatus.reached_goal:
-			if quest_stage == 1:
-					dialogue_manager.start_dialogue(flower_complete)
-			if quest_stage == 2:
-				dialogue_manager.start_dialogue(sugar_complete)
-			if quest_stage == 3:
-				timer.stop()
-				dialogue_manager.start_dialogue(milk_complete)
-			current_quest.finish_quest()
-			update_current_quest()
+					timer.stop()
+					dialogue_manager.start_dialogue(milk_complete)
+				current_quest.finish_quest()
+				update_current_quest()
 
 
 func update_current_quest():

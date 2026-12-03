@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dx124nci0atqp"]
+
+[ext_resource type="Script" uid="uid://c40cxrkcvktyc" path="res://Scripts/Items/quest_item.gd" id="1_84tcs"]
+[ext_resource type="Texture2D" uid="uid://docrl0lgf7rg6" path="res://Assets/sprites/quest_spritesheet.png" id="2_7aqc4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngc7f"]
+size = Vector2(16, 17)
+
+[node name="Scroll" type="Area2D" unique_id=1475812701]
+script = ExtResource("1_84tcs")
+
+[node name="Scroll" type="Sprite2D" parent="." unique_id=1774766656]
+texture = ExtResource("2_7aqc4")
+region_enabled = true
+region_rect = Rect2(33, 81, 15, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1630577108]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_ngc7f")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -13,7 +13,7 @@ visible = false
 offset_left = 17.0
 offset_top = 27.0
 offset_right = 402.0
-offset_bottom = 242.0
+offset_bottom = 317.0
 
 [node name="QuestTitle" type="Label" parent="Quest" unique_id=667430140]
 layout_mode = 0

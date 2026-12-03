@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://gl82881suojv"]
+
+[ext_resource type="Script" uid="uid://c40cxrkcvktyc" path="res://Scripts/Items/quest_item.gd" id="1_1kscl"]
+[ext_resource type="Texture2D" uid="uid://docrl0lgf7rg6" path="res://Assets/sprites/quest_spritesheet.png" id="2_ctrmn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ngc7f"]
+size = Vector2(16, 16)
+
+[node name="Pickaxe" type="Area2D" unique_id=1475812701]
+script = ExtResource("1_1kscl")
+
+[node name="Pickaxe" type="Sprite2D" parent="." unique_id=1774766656]
+texture = ExtResource("2_ctrmn")
+region_enabled = true
+region_rect = Rect2(31, 2, 15, 15)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1630577108]
+shape = SubResource("RectangleShape2D_ngc7f")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
