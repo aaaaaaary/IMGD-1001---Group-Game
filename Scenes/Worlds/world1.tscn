@@ -189,6 +189,7 @@ position = Vector2(1280, -1775)
 [node name="Portals" type="Node" parent="." unique_id=402579071]
 
 [node name="ToTutorial" parent="Portals" unique_id=2144811362 instance=ExtResource("18_jmy8i")]
+visible = false
 position = Vector2(1086, -1764)
 script = ExtResource("19_esrfl")
 

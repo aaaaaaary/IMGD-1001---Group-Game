@@ -4,6 +4,7 @@ extends Area2D
 @onready var rep_label: Label = $RepLabel
 @onready var dialogue_manager: CanvasLayer = %DialogueManager
 @onready var dialogue_choices: CanvasLayer = $DialogueChoices
+@onready var portal: Area2D = $"../../Portal"
 
 var wife := load("res://Scenes/Items/sign_wife.tscn")
 
@@ -33,6 +34,7 @@ func _on_body_entered(body: Node2D) -> void:
 			dialogue_manager.start_dialogue(dialogue_complete);
 			quest.finish_quest()
 			rep_label.queue_free()
+			portal.visible = true
 
 
 

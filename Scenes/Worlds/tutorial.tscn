@@ -382,13 +382,14 @@ position = Vector2(1720, 512)
 position = Vector2(1688, 528)
 
 [node name="Portal" parent="." unique_id=1968719262 instance=ExtResource("14_0wdrf")]
+visible = false
 z_index = 1
 position = Vector2(1828, -1013)
 script = ExtResource("15_00gsy")
 
 [node name="Player" parent="." unique_id=77615461 instance=ExtResource("3_ed5bu")]
 z_index = 5
-position = Vector2(550, -218)
+position = Vector2(565, -218)
 
 [node name="Slime" parent="." unique_id=633403041 instance=ExtResource("4_a6qvh")]
 z_index = 2
