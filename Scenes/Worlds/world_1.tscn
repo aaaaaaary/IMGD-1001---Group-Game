@@ -9,8 +9,10 @@
 [ext_resource type="FontFile" uid="uid://dcxbe8n68won6" path="res://Assets/fonts/PixelifySans-Regular.ttf" id="5_qrjjn"]
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="6_a1se2"]
 [ext_resource type="Script" uid="uid://bxdoyr2fusda7" path="res://Scripts/Quests/fetch_quest.gd" id="6_tftl2"]
+[ext_resource type="Script" uid="uid://xova73lg2gyk" path="res://Scripts/Quests/timed_quest.gd" id="7_6csgu"]
 [ext_resource type="FontFile" uid="uid://0vgtjh4nnnvw" path="res://Assets/fonts/PixelOperator8.ttf" id="7_x4qpj"]
 [ext_resource type="PackedScene" uid="uid://b2bsmmo3cm6qn" path="res://Scenes/HUD Elements/dialogue_choices.tscn" id="8_ftdgs"]
+[ext_resource type="Script" uid="uid://de8jh8d05yf17" path="res://Scripts/Quests/q_baker.gd" id="10_tftl2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a1se2"]
 texture = ExtResource("2_a5qwf")
@@ -89,11 +91,12 @@ position = Vector2(140, -137)
 
 [node name="NPCs" type="Node" parent="." unique_id=983473091]
 
-[node name="TemplateQuest" type="Area2D" parent="NPCs" unique_id=1453487998 node_paths=PackedStringArray("quest")]
+[node name="TemplateQuest" type="Area2D" parent="NPCs" unique_id=1453487998 node_paths=PackedStringArray("quest", "quest_timed")]
 z_index = 4
 position = Vector2(234, -107)
 script = ExtResource("4_a1se2")
-quest = NodePath("Quest")
+quest = NodePath("FetchQuest")
+quest_timed = NodePath("TimedQuest")
 
 [node name="Sprite2D" type="Sprite2D" parent="NPCs/TemplateQuest" unique_id=348313055]
 position = Vector2(13, -2)
@@ -106,7 +109,7 @@ region_rect = Rect2(1, 4, 14, 12)
 position = Vector2(13, -2.5)
 shape = SubResource("RectangleShape2D_bnc7t")
 
-[node name="Quest" type="Node2D" parent="NPCs/TemplateQuest" unique_id=1761939392]
+[node name="FetchQuest" type="Node2D" parent="NPCs/TemplateQuest" unique_id=1761939392]
 position = Vector2(12.5, -2.5)
 script = ExtResource("6_tftl2")
 quest_name = "Placeholder"
@@ -114,6 +117,16 @@ quest_description = "Placeholder"
 reached_goal_text = "Placeholder"
 reputation = 1
 metadata/_custom_type_script = "uid://bxdoyr2fusda7"
+
+[node name="TimedQuest" type="Node2D" parent="NPCs/TemplateQuest" unique_id=123875095]
+script = ExtResource("7_6csgu")
+quest_name = "Placeholder"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+metadata/_custom_type_script = "uid://xova73lg2gyk"
+
+[node name="Timer" type="Timer" parent="NPCs/TemplateQuest" unique_id=470230033]
+wait_time = 25.0
 
 [node name="SpawnPoint" type="Marker2D" parent="NPCs/TemplateQuest" unique_id=1916635972]
 position = Vector2(52, -2)
@@ -133,9 +146,13 @@ metadata/_edit_use_anchors_ = true
 [node name="DialogueChoices" parent="NPCs/TemplateQuest" unique_id=412279029 instance=ExtResource("8_ftdgs")]
 visible = false
 
-[node name="Baker" type="Area2D" parent="NPCs" unique_id=304917267]
+[node name="Baker" type="Area2D" parent="NPCs" unique_id=304917267 node_paths=PackedStringArray("flower_quest", "sugar_quest", "milk_quest")]
 z_index = 4
 position = Vector2(452, -107)
+script = ExtResource("10_tftl2")
+flower_quest = NodePath("FlowerQuest")
+sugar_quest = NodePath("SugarQuest")
+milk_quest = NodePath("MilkQuest")
 
 [node name="Sprite2D" type="Sprite2D" parent="NPCs/Baker" unique_id=76215020]
 position = Vector2(13, -4)
@@ -148,17 +165,45 @@ region_rect = Rect2(2, 48, 14, 16)
 position = Vector2(13, -4.5)
 shape = SubResource("RectangleShape2D_bnc7t")
 
-[node name="Quest" type="Node2D" parent="NPCs/Baker" unique_id=1561256846]
+[node name="FlowerQuest" type="Node2D" parent="NPCs/Baker" unique_id=1561256846]
 position = Vector2(12.5, -2.5)
 script = ExtResource("6_tftl2")
-quest_name = "Placeholder"
-quest_description = "Placeholder"
-reached_goal_text = "Placeholder"
+quest_name = "Flour or Flower?"
+quest_description = "Find the.. flower? \\nFind the yellow flower."
+reached_goal_text = "Bring the flower back to the baker."
+reputation_requirement = 1
 reputation = 1
 metadata/_custom_type_script = "uid://bxdoyr2fusda7"
 
-[node name="SpawnPoint" type="Marker2D" parent="NPCs/Baker" unique_id=1581683479]
+[node name="FlowerSpawnPoint" type="Marker2D" parent="NPCs/Baker" unique_id=1581683479]
 position = Vector2(52, -2)
+
+[node name="SugarQuest" type="Node2D" parent="NPCs/Baker" unique_id=808590165]
+script = ExtResource("6_tftl2")
+quest_name = "Sugar!!"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+reputation_requirement = 2
+reputation = 1
+metadata/_custom_type_script = "uid://bxdoyr2fusda7"
+
+[node name="SugarSpawnPoint" type="Marker2D" parent="NPCs/Baker" unique_id=492458448]
+position = Vector2(81, -2)
+
+[node name="MilkQuest" type="Node2D" parent="NPCs/Baker" unique_id=828951728]
+script = ExtResource("7_6csgu")
+quest_name = "Before it expires!"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholer"
+reputation_requirement = 3
+reputation = 1
+metadata/_custom_type_script = "uid://xova73lg2gyk"
+
+[node name="MilkSpawnPoint" type="Marker2D" parent="NPCs/Baker" unique_id=2109362007]
+position = Vector2(111, -2)
+
+[node name="MilkTimer" type="Timer" parent="NPCs/Baker" unique_id=1443332702]
+wait_time = 10.0
 
 [node name="RepLabel" type="Label" parent="NPCs/Baker" unique_id=2098828735]
 offset_left = 3.0
@@ -220,6 +265,8 @@ metadata/_edit_use_anchors_ = true
 unique_name_in_owner = true
 
 [connection signal="body_entered" from="NPCs/TemplateQuest" to="NPCs/TemplateQuest" method="_on_body_entered"]
+[connection signal="timeout" from="NPCs/TemplateQuest/Timer" to="NPCs/TemplateQuest" method="_on_timer_timeout"]
 [connection signal="SELECTED" from="NPCs/TemplateQuest/DialogueChoices" to="NPCs/TemplateQuest" method="_on_dialogue_choices_selected"]
 [connection signal="body_entered" from="NPCs/Baker" to="NPCs/Baker" method="_on_body_entered"]
+[connection signal="timeout" from="NPCs/Baker/MilkTimer" to="NPCs/Baker" method="_on_milk_timer_timeout"]
 [connection signal="SELECTED" from="NPCs/Baker/DialogueChoices" to="NPCs/Baker" method="_on_dialogue_choices_selected"]
