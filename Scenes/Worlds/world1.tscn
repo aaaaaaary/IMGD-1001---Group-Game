@@ -276,7 +276,6 @@ font = ExtResource("13_sqlpy")
 font_size = 32
 
 [node name="World1" type="Node2D" unique_id=909930823]
-position = Vector2(1, 0)
 
 [node name="GameManager" type="Node" parent="." unique_id=1888197617]
 unique_name_in_owner = true

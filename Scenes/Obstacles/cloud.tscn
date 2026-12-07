@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cj5uud81uehe8"]
+
+[ext_resource type="Texture2D" uid="uid://c4k430e7mkdd8" path="res://Assets/sprites/world1_tileset.png" id="1_ilavm"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_dy0gy"]
+radius = 16.0
+height = 42.0
+
+[node name="Cloud" type="AnimatableBody2D" unique_id=2124713458]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=110265617]
+texture = ExtResource("1_ilavm")
+region_enabled = true
+region_rect = Rect2(114, 5, 44, 34)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=705162677]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_dy0gy")
