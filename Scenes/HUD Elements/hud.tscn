@@ -83,7 +83,7 @@ texture = ExtResource("3_c5sfd")
 region_enabled = true
 region_rect = Rect2(1, 4, 13, 12)
 
-[node name="Coins" type="Label" parent="Stats" unique_id=1589299768]
+[node name="Collectibles" type="Label" parent="Stats" unique_id=1589299768]
 layout_mode = 0
 offset_left = 21.0
 offset_top = 150.0
