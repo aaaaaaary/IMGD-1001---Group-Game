@@ -153,6 +153,23 @@ tracks/0/keys = {
 "values": [Vector2(3050, -1194), Vector2(3250, -1194), Vector2(3450, -1194), Vector2(3250, -1194), Vector2(3050, -1194)]
 }
 
+[sub_resource type="Animation" id="Animation_f2u1k"]
+resource_name = "move_horizontally"
+length = 8.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4, 6, 8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2960, -1272), Vector2(3160, -1272), Vector2(3360, -1272), Vector2(3160, -1272), Vector2(2960, -1272)]
+}
+
 [sub_resource type="Animation" id="Animation_j5u2a"]
 resource_name = "new_animation"
 length = 8.0
@@ -174,6 +191,7 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_tuif1"),
 &"horizontally": SubResource("Animation_p5nna"),
+&"move_horizontally": SubResource("Animation_f2u1k"),
 &"new_animation": SubResource("Animation_j5u2a")
 }
 
@@ -555,6 +573,7 @@ scale = Vector2(0.34133336, 0.38483337)
 texture = ExtResource("21_w2220")
 
 [node name="castlebackgound" type="Sprite2D" parent="." unique_id=627934733]
+visible = false
 modulate = Color(0.7162962, 0.7162962, 0.7162962, 1)
 z_index = -10
 position = Vector2(2043, -1524)
@@ -1239,7 +1258,7 @@ position = Vector2(3050, -1194)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Platform10" unique_id=1541384509]
 libraries/ = SubResource("AnimationLibrary_8n3bg")
-autoplay = &"new_animation"
+autoplay = &"move_horizontally"
 
 [node name="Platform4" parent="." unique_id=1508820553 instance=ExtResource("11_me4cr")]
 position = Vector2(3180, -1104)
