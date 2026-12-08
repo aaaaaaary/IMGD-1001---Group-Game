@@ -823,6 +823,56 @@ autowrap_mode = 3
 [node name="HUD" parent="." unique_id=912362738 instance=ExtResource("14_wdqcm")]
 unique_name_in_owner = true
 
+[node name="Panel" type="Panel" parent="." unique_id=919064733]
+offset_left = 3665.0
+offset_top = -2126.0
+offset_right = 3705.0
+offset_bottom = -2086.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=1732996853]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+scale = Vector2(0.8399219, 1)
+text = "miner"
+
+[node name="Panel2" type="Panel" parent="." unique_id=1928656690]
+z_index = 4
+offset_left = 1202.0
+offset_top = -2920.0
+offset_right = 1242.0
+offset_bottom = -2880.0
+
+[node name="Label" type="Label" parent="Panel2" unique_id=2072672414]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "witch"
+
+[node name="Panel3" type="Panel" parent="." unique_id=290641435]
+offset_left = 6400.0
+offset_top = -1822.0
+offset_right = 6440.0
+offset_bottom = -1782.0
+
+[node name="Label" type="Label" parent="Panel3" unique_id=1189424773]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "baker"
+
+[node name="Panel4" type="Panel" parent="." unique_id=1329300303]
+offset_left = 1060.0
+offset_top = -1790.0
+offset_right = 1100.0
+offset_bottom = -1750.0
+
+[node name="Label" type="Label" parent="Panel4" unique_id=1233416686]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "child"
+
 [connection signal="body_entered" from="Portals/ToTutorial" to="Portals/ToTutorial" method="_on_body_entered"]
 [connection signal="body_entered" from="NPCs/TemplateQuest" to="NPCs/TemplateQuest" method="_on_body_entered"]
 [connection signal="timeout" from="NPCs/TemplateQuest/Timer" to="NPCs/TemplateQuest" method="_on_timer_timeout"]
