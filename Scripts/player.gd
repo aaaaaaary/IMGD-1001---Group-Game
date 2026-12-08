@@ -15,6 +15,7 @@ const DASH_TIME = 0.2
 # jump variables
 var jump_count = 0 
 var max_jumps = 2
+
 # dash variable
 var dashing = false 
 var dash_timer = 0.0 
@@ -26,6 +27,12 @@ var cooldown_timer = 0.0
 var respawn_point: Vector2
 var is_dead = false
 
+# fall damage variables
+const FALL_DAMAGE_HEIGHT_1: float = 100.0;
+const FALL_DAMAGE_HEIGHT_2: float = 200.0;
+const FALL_DAMAGE_HEIGHT_3: float = 300.0;
+var was_in_air: bool = false
+var fall_start_y: float = 0.0
 
 
 
@@ -37,11 +44,24 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
+		if !was_in_air:
+			fall_start_y = global_position.y
+			was_in_air = true
 		velocity += get_gravity() * delta
 		
 		
 	if is_on_floor():
 		jump_count=0
+		
+		if was_in_air:
+			var fall_distance: float = abs(fall_start_y - global_position.y)
+			if fall_distance >= FALL_DAMAGE_HEIGHT_3:
+				health.set_health(health.get_health() - 3)
+			if fall_distance >= FALL_DAMAGE_HEIGHT_2:
+				health.set_health(health.get_health() - 2)
+			if fall_distance >= FALL_DAMAGE_HEIGHT_1:
+				health.set_health(health.get_health() - 1)
+			was_in_air = false
 		
 		
 	if cooldown_timer > 0:

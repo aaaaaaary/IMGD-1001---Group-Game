@@ -473,7 +473,7 @@ tile_set = SubResource("TileSet_8tn5n")
 
 [node name="Player" parent="." unique_id=77615461 instance=ExtResource("4_akiqv")]
 z_index = 5
-position = Vector2(1130, -3032)
+position = Vector2(1084, -3031)
 
 [node name="Details" type="TileMapLayer" parent="." unique_id=1816830417]
 z_index = -1
@@ -499,6 +499,9 @@ tile_set = SubResource("TileSet_3p56h")
 visible = false
 position = Vector2(1086, -1764)
 script = ExtResource("19_esrfl")
+
+[node name="FromTutorial" parent="Portals" unique_id=2010598143 instance=ExtResource("18_jmy8i")]
+position = Vector2(1060, -3044)
 
 [node name="Platforms" type="Node" parent="." unique_id=792381195]
 
