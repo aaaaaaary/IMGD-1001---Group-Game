@@ -572,9 +572,10 @@ scale = Vector2(0.32133335, 0.3524167)
 texture = ExtResource("21_w2220")
 
 [node name="castlebackgound" type="Sprite2D" parent="." unique_id=627934733]
+visible = false
 modulate = Color(0.7162962, 0.7162962, 0.7162962, 1)
 z_index = -10
-position = Vector2(2043, -1524)
+position = Vector2(2002, -1526)
 scale = Vector2(0.7763334, 0.8014815)
 texture = ExtResource("12_6wf5t")
 
