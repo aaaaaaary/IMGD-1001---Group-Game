@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://2bn6mh5iyliv"]
 
-[ext_resource type="Script" uid="uid://b0gi4ixhonool" path="res://Scripts/castlefinallevel.gd" id="1_onsje"]
+[ext_resource type="Script" uid="uid://b0gi4ixhonool" path="res://Scripts/Worlds/castlefinallevel.gd" id="1_onsje"]
 [ext_resource type="Script" uid="uid://dodmy6o21s0bn" path="res://Scripts/game_manager.gd" id="1_rdb0o"]
 [ext_resource type="PackedScene" uid="uid://dbssv3yx2xxja" path="res://Scenes/player.tscn" id="2_egwnw"]
 [ext_resource type="PackedScene" uid="uid://cawmljmsksquj" path="res://Scenes/Obstacles/ladder.tscn" id="3_egwnw"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="9_onsje"]
 [ext_resource type="PackedScene" uid="uid://dayhmvwihmgib" path="res://Scenes/Obstacles/platform_desert.tscn" id="11_me4cr"]
 [ext_resource type="Texture2D" uid="uid://croqdn8bownuc" path="res://Assets/sprites/castlebackground.jpg" id="12_6wf5t"]
-[ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/Spike PLACEHOLDER.tscn" id="15_kvvjv"]
+[ext_resource type="PackedScene" path="res://Scenes/spike.tscn" id="15_kvvjv"]
 [ext_resource type="Script" uid="uid://b0felh2e1ctck" path="res://Scripts/Items/ladderdetection.gd" id="15_p5nna"]
 [ext_resource type="Texture2D" uid="uid://qjmpbxx50arn" path="res://Assets/sprites/portal.png" id="17_j5u2a"]
 [ext_resource type="PackedScene" uid="uid://bn04ylrv466vp" path="res://Scenes/Obstacles/platform.tscn" id="18_onsje"]

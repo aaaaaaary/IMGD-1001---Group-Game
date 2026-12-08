@@ -18,7 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="14_wdqcm"]
 [ext_resource type="PackedScene" uid="uid://b5qdrgf2lh8r5" path="res://Scenes/Items/portal.tscn" id="18_jmy8i"]
 [ext_resource type="Script" uid="uid://cafpqfei5386n" path="res://Scripts/Portals/portal_to_tut.gd" id="19_esrfl"]
-[ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/Spike PLACEHOLDER.tscn" id="20_esrfl"]
+[ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/spike.tscn" id="20_esrfl"]
 [ext_resource type="PackedScene" uid="uid://bwd4fca6ckm4b" path="res://Scenes/Items/shell.tscn" id="20_ne3j1"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1pq2e"]
@@ -594,7 +594,7 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_fonts/font = ExtResource("9_esrfl")
 theme_override_font_sizes/font_size = 8
-text = "Don't jump too far down, that oculd hurt!"
+text = "Don't jump too far down, that could hurt!"
 horizontal_alignment = 1
 autowrap_mode = 2
 
