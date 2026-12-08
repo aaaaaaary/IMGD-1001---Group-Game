@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c80j34jnn6wf6"
-path="res://.godot/imported/Untitled design.png-9c0158708ee33dbff4cb48d3e46ad71d.ctex"
+uid="uid://bakhsa7u0uk5t"
+path="res://.godot/imported/lantern2.0.png-791db655dd9721dca251992c7bd03204.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Obstacles/Untitled design.png"
-dest_files=["res://.godot/imported/Untitled design.png-9c0158708ee33dbff4cb48d3e46ad71d.ctex"]
+source_file="res://Assets/sprites/lantern2.0.png"
+dest_files=["res://.godot/imported/lantern2.0.png-791db655dd9721dca251992c7bd03204.ctex"]
 
 [params]
 
