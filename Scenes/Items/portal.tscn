@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://b5qdrgf2lh8r5"]
 
-[ext_resource type="Texture2D" uid="uid://coifem1ayxu6h" path="res://Assets/sprites/BigButton.png" id="1_i5mg6"]
+[ext_resource type="Texture2D" uid="uid://qjmpbxx50arn" path="res://Assets/sprites/portal.png" id="1_i5mg6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m740e"]
-size = Vector2(28, 30)
+size = Vector2(20, 24)
 
 [node name="Portal" type="Area2D" unique_id=2144811362]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1930553607]
-scale = Vector2(0.16149068, 0.16149068)
+position = Vector2(0, -1)
+scale = Vector2(1.5, 1.5)
 texture = ExtResource("1_i5mg6")
-region_enabled = true
 region_rect = Rect2(266, 0, 161, 200)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=441250529]
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_m740e")

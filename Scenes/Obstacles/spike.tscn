@@ -38,7 +38,7 @@ texture = ExtResource("1_s4oer")
 [sub_resource type="TileSet" id="TileSet_6sj1v"]
 sources/0 = SubResource("TileSetAtlasSource_b71vu")
 
-[node name="Node2D" type="Node2D" unique_id=624663428]
+[node name="Spike" type="Node2D" unique_id=624663428]
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=869854275]
 position = Vector2(8, 0)
