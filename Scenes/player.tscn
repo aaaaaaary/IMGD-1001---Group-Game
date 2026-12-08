@@ -219,10 +219,19 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_ax3m3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wpjfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_olqyp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l6n3p")
 }],
 "loop": 0,
 "name": &"dash",
-"speed": 40.0
+"speed": 50.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -332,8 +341,6 @@ position = Vector2(0, -8)
 sprite_frames = SubResource("SpriteFrames_v7365")
 animation = &"dash"
 autoplay = "idle"
-frame = 15
-frame_progress = 1.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=170653996]
 position = Vector2(-0.5, -7.5)
