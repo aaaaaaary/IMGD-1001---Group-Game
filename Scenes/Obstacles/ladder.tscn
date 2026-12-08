@@ -6,6 +6,7 @@
 size = Vector2(99, 170)
 
 [node name="Node2D" type="Area2D" unique_id=1250599908]
+z_index = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=755503103]
 texture = ExtResource("1_y0sm4")
