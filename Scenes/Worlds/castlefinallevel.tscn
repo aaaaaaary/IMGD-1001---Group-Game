@@ -1,24 +1,24 @@
 [gd_scene format=4 uid="uid://2bn6mh5iyliv"]
 
-[ext_resource type="Script" uid="uid://b0gi4ixhonool" path="res://Scenes/Worlds/castlefinallevel.gd" id="1_onsje"]
+[ext_resource type="Script" uid="uid://b0gi4ixhonool" path="res://Scripts/castlefinallevel.gd" id="1_onsje"]
 [ext_resource type="Script" uid="uid://dodmy6o21s0bn" path="res://Scripts/game_manager.gd" id="1_rdb0o"]
 [ext_resource type="PackedScene" uid="uid://dbssv3yx2xxja" path="res://Scenes/player.tscn" id="2_egwnw"]
 [ext_resource type="PackedScene" uid="uid://cawmljmsksquj" path="res://Scenes/Obstacles/ladder.tscn" id="3_egwnw"]
 [ext_resource type="Texture2D" uid="uid://c4k430e7mkdd8" path="res://Assets/sprites/world1_tileset.png" id="3_tuif1"]
-[ext_resource type="Script" uid="uid://dpdsct36bhu4s" path="res://Scenes/Obstacles/ladder.gd" id="4_tuif1"]
+[ext_resource type="Script" uid="uid://dpdsct36bhu4s" path="res://Scripts/Items/ladder.gd" id="4_tuif1"]
 [ext_resource type="PackedScene" uid="uid://b5qdrgf2lh8r5" path="res://Scenes/Items/portal.tscn" id="5_8n3bg"]
 [ext_resource type="Script" uid="uid://cafpqfei5386n" path="res://Scripts/Portals/portal_to_tut.gd" id="6_nskqp"]
 [ext_resource type="Script" uid="uid://daykebhejb22g" path="res://Scripts/Dialogue/dialogue_manager.gd" id="7_kvvjv"]
 [ext_resource type="FontFile" uid="uid://dcxbe8n68won6" path="res://Assets/fonts/PixelifySans-Regular.ttf" id="8_j5u2a"]
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="9_onsje"]
-[ext_resource type="Texture2D" uid="uid://dfg30a11oqyan" path="res://Assets/sprites/lantern.png" id="10_w2220"]
 [ext_resource type="PackedScene" uid="uid://dayhmvwihmgib" path="res://Scenes/Obstacles/platform_desert.tscn" id="11_me4cr"]
 [ext_resource type="Texture2D" uid="uid://croqdn8bownuc" path="res://Assets/sprites/castlebackground.jpg" id="12_6wf5t"]
 [ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/Spike PLACEHOLDER.tscn" id="15_kvvjv"]
-[ext_resource type="Script" uid="uid://b0felh2e1ctck" path="res://Scenes/Worlds/ladderdetection.gd" id="15_p5nna"]
+[ext_resource type="Script" uid="uid://b0felh2e1ctck" path="res://Scripts/Items/ladderdetection.gd" id="15_p5nna"]
 [ext_resource type="Texture2D" uid="uid://qjmpbxx50arn" path="res://Assets/sprites/portal.png" id="17_j5u2a"]
 [ext_resource type="PackedScene" uid="uid://bn04ylrv466vp" path="res://Scenes/Obstacles/platform.tscn" id="18_onsje"]
 [ext_resource type="AudioStream" uid="uid://cb82a850p732w" path="res://Assets/sounds/spookycastle.mp3" id="19_j5u2a"]
+[ext_resource type="Texture2D" uid="uid://bakhsa7u0uk5t" path="res://Assets/sprites/lantern2.0.png" id="20_onsje"]
 [ext_resource type="Texture2D" uid="uid://k8vn3uj2dvbs" path="res://Assets/sprites/redandblack.jpg" id="21_w2220"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_eqppl"]
@@ -528,21 +528,6 @@ autowrap_mode = 3
 [node name="HUD" parent="." unique_id=912362738 instance=ExtResource("9_onsje")]
 unique_name_in_owner = true
 
-[node name="Lantern(700X275Px)" type="Sprite2D" parent="." unique_id=610196851]
-position = Vector2(362.00003, -1360.0001)
-scale = Vector2(0.76000005, 0.8799999)
-texture = ExtResource("10_w2220")
-
-[node name="Lantern(700X275Px)2" type="Sprite2D" parent="." unique_id=1070529938]
-position = Vector2(1399, -1256)
-scale = Vector2(0.76000005, 0.8799999)
-texture = ExtResource("10_w2220")
-
-[node name="Lantern(700X275Px)3" type="Sprite2D" parent="." unique_id=1721739128]
-position = Vector2(2013, -1568)
-scale = Vector2(0.76000005, 0.8799999)
-texture = ExtResource("10_w2220")
-
 [node name="Platform" parent="." unique_id=451712899 instance=ExtResource("11_me4cr")]
 position = Vector2(1020, -1300)
 
@@ -562,6 +547,12 @@ position = Vector2(32, 0)
 [node name="movevertical2" type="AnimationPlayer" parent="Platform2" unique_id=823704695]
 libraries/ = SubResource("AnimationLibrary_tuif1")
 autoplay = &"RESET"
+
+[node name="Redandblack" type="Sprite2D" parent="." unique_id=1842023925]
+modulate = Color(0.45323175, 0.45323175, 0.45323175, 1)
+position = Vector2(3364, 37.000008)
+scale = Vector2(0.34133336, 0.38483337)
+texture = ExtResource("21_w2220")
 
 [node name="castlebackgound" type="Sprite2D" parent="." unique_id=627934733]
 modulate = Color(0.7162962, 0.7162962, 0.7162962, 1)
@@ -1316,11 +1307,17 @@ stream = ExtResource("19_j5u2a")
 volume_db = -12.919
 autoplay = true
 
-[node name="Redandblack" type="Sprite2D" parent="." unique_id=1842023925]
-modulate = Color(0.45323175, 0.45323175, 0.45323175, 1)
-position = Vector2(3364, 37.000008)
-scale = Vector2(0.34133336, 0.38483337)
-texture = ExtResource("21_w2220")
+[node name="Lantern2_0" type="Sprite2D" parent="." unique_id=2080787888]
+position = Vector2(422, -1405)
+texture = ExtResource("20_onsje")
+
+[node name="Lantern2_1" type="Sprite2D" parent="." unique_id=236706386]
+position = Vector2(1854, -1651)
+texture = ExtResource("20_onsje")
+
+[node name="Lantern2_2" type="Sprite2D" parent="." unique_id=1994106018]
+position = Vector2(2951, -1602)
+texture = ExtResource("20_onsje")
 
 [connection signal="body_entered" from="Portals/ToTutorial" to="Portals/ToTutorial" method="_on_body_entered"]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dfg30a11oqyan"
-path="res://.godot/imported/lantern.png-eeaca66acfbc10a69d79164fd245a900.ctex"
+uid="uid://c80j34jnn6wf6"
+path="res://.godot/imported/ladder (2).png-97b32b993cd6db619168bd041fbd5ec0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/sprites/lantern.png"
-dest_files=["res://.godot/imported/lantern.png-eeaca66acfbc10a69d79164fd245a900.ctex"]
+source_file="res://Assets/sprites/ladder (2).png"
+dest_files=["res://.godot/imported/ladder (2).png-97b32b993cd6db619168bd041fbd5ec0.ctex"]
 
 [params]
 
