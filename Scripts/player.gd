@@ -11,6 +11,7 @@ const SPEED = 110.0
 const JUMP_VELOCITY = -300.0
 const DASH_SPEED = 200.0
 const DASH_TIME = 0.2
+const CLIMB_SPEED = 90.0
 
 # jump variables
 var jump_count = 0 
@@ -20,6 +21,7 @@ var dashing = false
 var dash_timer = 0.0 
 var dash_cooldown = 1.0
 var cooldown_timer = 0.0
+var is_climbing = false
 
 # death variables
 @onready var death_timer: Timer = $Timer
@@ -33,8 +35,35 @@ func _ready() -> void:
 	add_to_group("Player")
 	respawn_point = global_position
 
+func is_on_ladder() -> bool:
+	for ladder in get_tree().get_nodes_in_group("ladders"):
+		if ladder.overlaps_body(self):
+			return true
+	return false
+
 
 func _physics_process(delta: float) -> void:
+	if is_on_ladder():
+		if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
+			is_climbing = true
+		elif Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
+			is_climbing = true
+	else:
+		is_climbing = false
+
+	if is_climbing:
+		velocity.y = 0
+
+		if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
+			velocity.y = -CLIMB_SPEED
+		elif Input.is_physical_key_pressed(KEY_S) or Input.is_physical_key_pressed(KEY_DOWN):
+			velocity.y = CLIMB_SPEED
+
+		velocity.x = Input.get_axis("move left", "move right") * SPEED
+		animated_sprite.play("idle")
+		move_and_slide()
+		return
+		
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -121,5 +150,6 @@ func _on_timer_timeout() -> void:
 	dash_timer = 0.0
 	jump_count = 0
 	is_dead = false
+	is_climbing = false
 	animated_sprite.play("idle")
 	set_physics_process(true)
