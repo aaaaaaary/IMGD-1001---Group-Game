@@ -1005,6 +1005,21 @@ position = Vector2(3771, -1373)
 [node name="Shell14" parent="." unique_id=1886384451 instance=ExtResource("20_ne3j1")]
 position = Vector2(4108, -1197)
 
+[node name="Shell15" parent="." unique_id=1725636611 instance=ExtResource("20_ne3j1")]
+position = Vector2(1626, -2415)
+
+[node name="Shell16" parent="." unique_id=997986856 instance=ExtResource("20_ne3j1")]
+position = Vector2(1548, -2704)
+
+[node name="Shell17" parent="." unique_id=180117640 instance=ExtResource("20_ne3j1")]
+position = Vector2(1756, -2960)
+
+[node name="Shell18" parent="." unique_id=385774848 instance=ExtResource("20_ne3j1")]
+position = Vector2(1988, -2239)
+
+[node name="Shell19" parent="." unique_id=486179706 instance=ExtResource("20_ne3j1")]
+position = Vector2(1589, -1857)
+
 [connection signal="body_entered" from="Portals/ToTutorial" to="Portals/ToTutorial" method="_on_body_entered"]
 [connection signal="body_entered" from="NPCs/TemplateQuest" to="NPCs/TemplateQuest" method="_on_body_entered"]
 [connection signal="timeout" from="NPCs/TemplateQuest/Timer" to="NPCs/TemplateQuest" method="_on_timer_timeout"]
