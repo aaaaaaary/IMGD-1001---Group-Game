@@ -345,7 +345,7 @@ metadata/_custom_type_script = "uid://cqcjfvteovm58"
 
 [node name="pop" type="AudioStreamPlayer2D" parent="." unique_id=770159638]
 stream = ExtResource("4_vgqql")
-volume_db = -12.274
+volume_db = -18.734
 
 [node name="run" type="AudioStreamPlayer2D" parent="." unique_id=931448753]
 stream = ExtResource("5_fkybt")
