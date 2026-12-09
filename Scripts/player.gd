@@ -30,9 +30,9 @@ var respawn_point: Vector2
 var is_dead = false
 
 # fall damage variables
-const FALL_DAMAGE_HEIGHT_1: float = 100.0;
-const FALL_DAMAGE_HEIGHT_2: float = 200.0;
-const FALL_DAMAGE_HEIGHT_3: float = 300.0;
+const FALL_DAMAGE_HEIGHT_1: float = 200.0;
+const FALL_DAMAGE_HEIGHT_2: float = 400.0;
+const FALL_DAMAGE_HEIGHT_3: float = 600.0;
 var was_in_air: bool = false
 var fall_start_y: float = 0.0
 

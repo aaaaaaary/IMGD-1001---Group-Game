@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://co85q1alpbcca"]
 
 [ext_resource type="Script" uid="uid://bnaggqovnwpps" path="res://Scripts/Items/health_pickup.gd" id="1_8mtbh"]
-[ext_resource type="Texture2D" uid="uid://dsqavqtirx2t4" path="res://Assets/sprites/hud_spritesheet.png" id="2_yactl"]
+[ext_resource type="Texture2D" uid="uid://0usiac71uewc" path="res://Assets/sprites/heart_pickup.png" id="2_8mtbh"]
 [ext_resource type="AudioStream" uid="uid://bhuljlrfqcnlw" path="res://Assets/sounds/coin.wav" id="3_s47di"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m740e"]
@@ -72,27 +72,13 @@ tracks/1/keys = {
 "update": 1,
 "values": [true]
 }
-tracks/2/type = "method"
+tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath(".")
+tracks/2/path = NodePath("Sprite2D:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(1),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"queue_free"
-}]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Sprite2D:visible")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
@@ -110,7 +96,7 @@ collision_mask = 2
 script = ExtResource("1_8mtbh")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=510962371]
-texture = ExtResource("2_yactl")
+texture = ExtResource("2_8mtbh")
 region_enabled = true
 region_rect = Rect2(1, 4, 13, 12)
 
@@ -124,4 +110,8 @@ bus = &"SFX"
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=860221542]
 libraries/ = SubResource("AnimationLibrary_ffmqm")
 
+[node name="RespawnTimer" type="Timer" parent="." unique_id=1902407316]
+wait_time = 60.0
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="timeout" from="RespawnTimer" to="." method="_on_respawn_timer_timeout"]

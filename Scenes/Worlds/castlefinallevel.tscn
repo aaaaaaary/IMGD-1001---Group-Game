@@ -10,9 +10,15 @@
 [ext_resource type="Script" uid="uid://cafpqfei5386n" path="res://Scripts/Portals/portal_to_tut.gd" id="6_nskqp"]
 [ext_resource type="Script" uid="uid://daykebhejb22g" path="res://Scripts/Dialogue/dialogue_manager.gd" id="7_kvvjv"]
 [ext_resource type="FontFile" uid="uid://dcxbe8n68won6" path="res://Assets/fonts/PixelifySans-Regular.ttf" id="8_j5u2a"]
+[ext_resource type="Script" uid="uid://c00t50la8nvh7" path="res://Scripts/Quests/q_template.gd" id="8_libwa"]
+[ext_resource type="Texture2D" uid="uid://docrl0lgf7rg6" path="res://Assets/sprites/quest_spritesheet.png" id="9_flese"]
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="9_onsje"]
+[ext_resource type="Script" uid="uid://bxdoyr2fusda7" path="res://Scripts/Quests/fetch_quest.gd" id="10_f2u1k"]
+[ext_resource type="Script" uid="uid://xova73lg2gyk" path="res://Scripts/Quests/timed_quest.gd" id="11_7xx2w"]
 [ext_resource type="PackedScene" uid="uid://dayhmvwihmgib" path="res://Scenes/Obstacles/platform_desert.tscn" id="11_me4cr"]
 [ext_resource type="Texture2D" uid="uid://croqdn8bownuc" path="res://Assets/sprites/castlebackground.jpg" id="12_6wf5t"]
+[ext_resource type="FontFile" uid="uid://0vgtjh4nnnvw" path="res://Assets/fonts/PixelOperator8.ttf" id="12_g17c6"]
+[ext_resource type="PackedScene" uid="uid://b2bsmmo3cm6qn" path="res://Scenes/HUD Elements/dialogue_choices.tscn" id="13_nn1do"]
 [ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/Obstacles/spike.tscn" id="15_onsje"]
 [ext_resource type="Script" uid="uid://b0felh2e1ctck" path="res://Scripts/Items/ladderdetection.gd" id="15_p5nna"]
 [ext_resource type="Texture2D" uid="uid://qjmpbxx50arn" path="res://Assets/sprites/portal.png" id="17_j5u2a"]
@@ -20,6 +26,9 @@
 [ext_resource type="AudioStream" uid="uid://cb82a850p732w" path="res://Assets/sounds/spookycastle.mp3" id="19_j5u2a"]
 [ext_resource type="Texture2D" uid="uid://bakhsa7u0uk5t" path="res://Assets/sprites/lantern2.0.png" id="20_onsje"]
 [ext_resource type="Texture2D" uid="uid://k8vn3uj2dvbs" path="res://Assets/sprites/redandblack.jpg" id="21_w2220"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rsgie"]
+size = Vector2(18, 17)
 
 [sub_resource type="LabelSettings" id="LabelSettings_eqppl"]
 font = ExtResource("8_j5u2a")
@@ -459,33 +468,7 @@ unique_name_in_owner = true
 script = ExtResource("1_rdb0o")
 
 [node name="Player" parent="." unique_id=77615461 instance=ExtResource("2_egwnw")]
-z_index = 5
-position = Vector2(241, -832)
-
-[node name="Camera2D" parent="Player" index="8" unique_id=454836491]
-zoom = Vector2(2, 2)
-
-[node name="ladder" parent="." unique_id=1250599908 instance=ExtResource("3_egwnw")]
-position = Vector2(3973, -910)
-script = ExtResource("4_tuif1")
-
-[node name="ladder2" parent="." unique_id=1286927861 instance=ExtResource("3_egwnw")]
-position = Vector2(3973, -1056)
-
-[node name="ladder3" parent="." unique_id=794012862 instance=ExtResource("3_egwnw")]
-position = Vector2(3973, -1202)
-
-[node name="ladder4" parent="." unique_id=519384333 instance=ExtResource("3_egwnw")]
-position = Vector2(3973, -1348)
-
-[node name="ladder5" parent="." unique_id=2072872822 instance=ExtResource("3_egwnw")]
-position = Vector2(3973, -1494)
-
-[node name="ladder6" parent="." unique_id=636302447 instance=ExtResource("3_egwnw")]
-position = Vector2(3973, -1639)
-
-[node name="ladder7" parent="." unique_id=1934698868 instance=ExtResource("3_egwnw")]
-position = Vector2(3973, -1784)
+position = Vector2(256, -839)
 
 [node name="Portals" type="Node" parent="." unique_id=402579071]
 
@@ -496,9 +479,91 @@ script = ExtResource("6_nskqp")
 
 [node name="Platforms" type="Node" parent="." unique_id=792381195]
 
+[node name="Ladders" type="Node" parent="." unique_id=645843886]
+
+[node name="ladder" parent="Ladders" unique_id=1250599908 instance=ExtResource("3_egwnw")]
+position = Vector2(3974, -910)
+script = ExtResource("4_tuif1")
+
+[node name="ladder2" parent="Ladders" unique_id=1286927861 instance=ExtResource("3_egwnw")]
+position = Vector2(3974, -1056)
+
+[node name="ladder3" parent="Ladders" unique_id=794012862 instance=ExtResource("3_egwnw")]
+position = Vector2(3974, -1202)
+
+[node name="ladder4" parent="Ladders" unique_id=519384333 instance=ExtResource("3_egwnw")]
+position = Vector2(3974, -1348)
+
+[node name="ladder5" parent="Ladders" unique_id=2072872822 instance=ExtResource("3_egwnw")]
+position = Vector2(3974, -1494)
+
+[node name="ladder6" parent="Ladders" unique_id=636302447 instance=ExtResource("3_egwnw")]
+position = Vector2(3974, -1639)
+
+[node name="ladder7" parent="Ladders" unique_id=1934698868 instance=ExtResource("3_egwnw")]
+position = Vector2(3974, -1784)
+
 [node name="Enemies" type="Node" parent="." unique_id=1483928053]
 
-[node name="Coins" type="Node" parent="." unique_id=1764584052]
+[node name="Shells" type="Node" parent="." unique_id=1764584052]
+
+[node name="NPCs" type="Node" parent="." unique_id=1743274073]
+
+[node name="Princess" type="Area2D" parent="NPCs" unique_id=1818273108 node_paths=PackedStringArray("quest", "quest_timed")]
+z_index = 4
+position = Vector2(359, -871)
+script = ExtResource("8_libwa")
+quest = NodePath("FetchQuest")
+quest_timed = NodePath("TimedQuest")
+
+[node name="Sprite2D" type="Sprite2D" parent="NPCs/Princess" unique_id=1303378962]
+position = Vector2(13, -2)
+texture = ExtResource("9_flese")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 112, 14, 16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NPCs/Princess" unique_id=911245912]
+position = Vector2(13, -2.5)
+shape = SubResource("RectangleShape2D_rsgie")
+
+[node name="FetchQuest" type="Node2D" parent="NPCs/Princess" unique_id=188912978]
+position = Vector2(12.5, -2.5)
+script = ExtResource("10_f2u1k")
+quest_name = "Placeholder"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+reputation = 1
+metadata/_custom_type_script = "uid://bxdoyr2fusda7"
+
+[node name="TimedQuest" type="Node2D" parent="NPCs/Princess" unique_id=601379383]
+position = Vector2(13, -2)
+script = ExtResource("11_7xx2w")
+quest_name = "Placeholder"
+quest_description = "Placeholder"
+reached_goal_text = "Placeholder"
+metadata/_custom_type_script = "uid://xova73lg2gyk"
+
+[node name="Timer" type="Timer" parent="NPCs/Princess" unique_id=895847152]
+wait_time = 25.0
+
+[node name="SpawnPoint" type="Marker2D" parent="NPCs/Princess" unique_id=851960151]
+position = Vector2(52, -2)
+
+[node name="RepLabel" type="Label" parent="NPCs/Princess" unique_id=1168753343]
+offset_left = 3.0
+offset_top = -27.0
+offset_right = 23.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("12_g17c6")
+theme_override_font_sizes/font_size = 8
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DialogueChoices" parent="NPCs/Princess" unique_id=412279029 instance=ExtResource("13_nn1do")]
+visible = false
 
 [node name="Text" type="Node" parent="." unique_id=1579311870]
 
@@ -1540,7 +1605,9 @@ position = Vector2(2951, -1602)
 texture = ExtResource("20_onsje")
 
 [connection signal="body_entered" from="Portals/ToTutorial" to="Portals/ToTutorial" method="_on_body_entered"]
+[connection signal="body_entered" from="NPCs/Princess" to="NPCs/Princess" method="_on_body_entered"]
+[connection signal="timeout" from="NPCs/Princess/Timer" to="NPCs/Princess" method="_on_timer_timeout"]
+[connection signal="SELECTED" from="NPCs/Princess/DialogueChoices" to="NPCs/Princess" method="_on_dialogue_choices_selected"]
 
-[editable path="Player"]
 [editable path="Platform"]
 [editable path="Platform2"]
