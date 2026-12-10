@@ -41,7 +41,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 2, 4, 6, 8),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(1020, -1300), Vector2(1020, -1100), Vector2(1020, -900), Vector2(1020, -1100), Vector2(1020, -1300)]
+"values": [Vector2(1052, -1299.5), Vector2(1052, -1100), Vector2(1052, -900), Vector2(1052, -1100), Vector2(1052, -1299.5)]
 }
 
 [sub_resource type="Animation" id="Animation_egwnw"]
@@ -639,20 +639,23 @@ script = ExtResource("6_libwa")
 [node name="Platforms" type="Node" parent="." unique_id=792381195]
 
 [node name="Platform" parent="Platforms" unique_id=451712899 instance=ExtResource("11_me4cr")]
-position = Vector2(1020, -1300)
+position = Vector2(1052, -1299.5)
 
 [node name="movevertical" type="AnimationPlayer" parent="Platforms/Platform" unique_id=1724046686]
 libraries/ = SubResource("AnimationLibrary_tuif1")
 autoplay = &"movevertical"
 
 [node name="Platform2" parent="Platforms" unique_id=1818602397 instance=ExtResource("11_me4cr")]
-position = Vector2(1020, -1300)
+position = Vector2(1052, -1299.5)
 
-[node name="Sprite2D" parent="Platforms/Platform2" index="0" unique_id=877667494]
-position = Vector2(32, 0)
+[node name="TileMapLayer" parent="Platforms/Platform2" index="0" unique_id=1223758454]
+position = Vector2(0, 2.5)
 
 [node name="CollisionShape2D" parent="Platforms/Platform2" index="1" unique_id=382004122]
-position = Vector2(32, 0)
+position = Vector2(0, 0)
+
+[node name="BrickInProgress" parent="Platforms/Platform2" index="2" unique_id=141646982]
+position = Vector2(0, 0)
 
 [node name="movevertical2" type="AnimationPlayer" parent="Platforms/Platform2" unique_id=823704695]
 libraries/ = SubResource("AnimationLibrary_tuif1")
