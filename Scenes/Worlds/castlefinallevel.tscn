@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://docrl0lgf7rg6" path="res://Assets/sprites/quest_spritesheet.png" id="9_flese"]
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="9_onsje"]
 [ext_resource type="Script" uid="uid://xova73lg2gyk" path="res://Scripts/Quests/timed_quest.gd" id="11_7xx2w"]
-[ext_resource type="PackedScene" uid="uid://dayhmvwihmgib" path="res://Scenes/Obstacles/platform_desert.tscn" id="11_me4cr"]
+[ext_resource type="PackedScene" uid="uid://dayhmvwihmgib" path="res://Scenes/Obstacles/platform_stone_brick.tscn" id="11_me4cr"]
 [ext_resource type="FontFile" uid="uid://0vgtjh4nnnvw" path="res://Assets/fonts/PixelOperator8.ttf" id="12_g17c6"]
 [ext_resource type="PackedScene" uid="uid://b2bsmmo3cm6qn" path="res://Scenes/HUD Elements/dialogue_choices.tscn" id="13_nn1do"]
 [ext_resource type="Script" uid="uid://dj7un2r7ny34t" path="res://Scripts/Quests/q_princess.gd" id="13_ooo5y"]
@@ -23,8 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://bn04ylrv466vp" path="res://Scenes/Obstacles/platform.tscn" id="18_onsje"]
 [ext_resource type="AudioStream" uid="uid://cb82a850p732w" path="res://Assets/sounds/spookycastle.mp3" id="19_j5u2a"]
 [ext_resource type="Texture2D" uid="uid://bakhsa7u0uk5t" path="res://Assets/sprites/lantern2.0.png" id="20_onsje"]
-[ext_resource type="Script" uid="uid://c6w3v6jhdbsjl" path="res://Scenes/Items/castle_portal2.gd" id="23_libwa"]
-[ext_resource type="Script" uid="uid://haavshkt5wue" path="res://Scripts/killzone_castle.gd" id="25_ooo5y"]
+[ext_resource type="Script" uid="uid://haavshkt5wue" path="res://Scripts/Obstacles/killzone_castle.gd" id="25_ooo5y"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_m740e"]
 
@@ -650,6 +649,7 @@ shape = SubResource("WorldBoundaryShape2D_m740e")
 [node name="Portals" type="Node" parent="." unique_id=402579071]
 
 [node name="Portal" parent="Portals" unique_id=2144811362 instance=ExtResource("5_8n3bg")]
+visible = false
 position = Vector2(2602, -2261)
 scale = Vector2(3, 3)
 script = ExtResource("6_libwa")
@@ -666,13 +666,10 @@ autoplay = &"movevertical"
 [node name="Platform2" parent="Platforms" unique_id=1818602397 instance=ExtResource("11_me4cr")]
 position = Vector2(1052, -1299.5)
 
-[node name="TileMapLayer" parent="Platforms/Platform2" index="0" unique_id=1223758454]
-position = Vector2(0, 2.5)
-
-[node name="CollisionShape2D" parent="Platforms/Platform2" index="1" unique_id=382004122]
+[node name="CollisionShape2D" parent="Platforms/Platform2" index="0" unique_id=382004122]
 position = Vector2(0, 0)
 
-[node name="BrickInProgress" parent="Platforms/Platform2" index="2" unique_id=141646982]
+[node name="Sprite2D" parent="Platforms/Platform2" index="1" unique_id=141646982]
 position = Vector2(0, 0)
 
 [node name="movevertical2" type="AnimationPlayer" parent="Platforms/Platform2" unique_id=823704695]
@@ -1840,10 +1837,6 @@ position = Vector2(2348, -913)
 [node name="Spike239" parent="castleterrain" unique_id=373635255 instance=ExtResource("15_onsje")]
 position = Vector2(2364, -913)
 
-[node name="Portal2" parent="." unique_id=2015577468 instance=ExtResource("5_8n3bg")]
-position = Vector2(2602, -2232)
-script = ExtResource("23_libwa")
-
 [node name="Lantern2_0" type="Sprite2D" parent="." unique_id=2080787888]
 position = Vector2(287, -1060)
 texture = ExtResource("20_onsje")
@@ -1893,7 +1886,6 @@ autoplay = true
 [connection signal="body_entered" from="NPCs/Princess" to="NPCs/Princess" method="_on_body_entered"]
 [connection signal="timeout" from="NPCs/Princess/Timer" to="NPCs/Princess" method="_on_timer_timeout"]
 [connection signal="SELECTED" from="NPCs/Princess/DialogueChoices" to="NPCs/Princess" method="_on_dialogue_choices_selected"]
-[connection signal="body_shape_entered" from="Portal2" to="." method="_on_portal_2_body_shape_entered"]
 
 [editable path="Platforms/Platform"]
 [editable path="Platforms/Platform2"]

@@ -7,6 +7,7 @@ extends Area2D
 @onready var dialogue_choices: CanvasLayer = $DialogueChoices
 @onready var teleport: Marker2D = $Teleport
 @onready var spawn_position: Marker2D = $NPC_Spawn
+@onready var portal: Area2D = $"../../Portals/ToEnd"
 
 
 var template_item := load("res://Scenes/Items/sign_wife.tscn")
@@ -45,6 +46,7 @@ func _on_body_entered(body: Node2D) -> void:
 				dialogue_manager.start_dialogue(dialogue_complete);
 				quest.finish_quest()
 				rep_label.queue_free()
+				portal.visible = true
 
 
 

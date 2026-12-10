@@ -15,7 +15,8 @@
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="13_65i65"]
 [ext_resource type="PackedScene" uid="uid://b5qdrgf2lh8r5" path="res://Scenes/Items/portal.tscn" id="14_0wdrf"]
 [ext_resource type="Script" uid="uid://bwaru16tlt54c" path="res://Scripts/Portals/portal_to_w1.gd" id="15_00gsy"]
-[ext_resource type="PackedScene" uid="uid://0ukvrvhdqohw" path="res://Scenes/Obstacles/bat.tscn" id="16_00gsy"]
+[ext_resource type="PackedScene" uid="uid://0ukvrvhdqohw" path="res://Scenes/Obstacles/bat_horizontal.tscn" id="16_f4idf"]
+[ext_resource type="PackedScene" uid="uid://bkoo4ooha4tr8" path="res://Scenes/Obstacles/bat_vertical.tscn" id="17_mvt4t"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_65i65"]
 texture = ExtResource("1_a6qvh")
@@ -646,11 +647,11 @@ metadata/_edit_use_anchors_ = true
 [node name="HUD" parent="." unique_id=912362738 instance=ExtResource("13_65i65")]
 unique_name_in_owner = true
 
-[node name="Bird" parent="." unique_id=1024442346 instance=ExtResource("16_00gsy")]
-position = Vector2(1025, -523)
+[node name="Bat" parent="." unique_id=633403041 instance=ExtResource("16_f4idf")]
+position = Vector2(1656, -716)
 
-[node name="Bird2" parent="." unique_id=1076897091 instance=ExtResource("16_00gsy")]
-position = Vector2(1483, -797)
+[node name="Bat2" parent="." unique_id=94738918 instance=ExtResource("17_mvt4t")]
+position = Vector2(2028, -877)
 
 [connection signal="body_entered" from="Portal" to="Portal" method="_on_body_entered"]
 [connection signal="body_entered" from="NPCS/Tutorial" to="NPCS/Tutorial" method="_on_body_entered"]

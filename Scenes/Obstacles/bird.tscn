@@ -1,50 +1,42 @@
 [gd_scene format=3 uid="uid://fnt7ll1n5beq"]
 
-[ext_resource type="Script" uid="uid://o66e4vnhrgkt" path="res://Scripts/Obstacles/bird.gd" id="1_3fued"]
+[ext_resource type="Script" uid="uid://bfh6xrovcig6t" path="res://Scripts/Obstacles/bird.gd" id="1_3fued"]
 [ext_resource type="Texture2D" uid="uid://oraxeftmugme" path="res://Assets/sprites/birdy-sheet.png" id="2_3fued"]
 [ext_resource type="Script" uid="uid://lpqdkoxny8i4" path="res://Scripts/Obstacles/hitbox.gd" id="3_a8rql"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3fued"]
-atlas = ExtResource("2_3fued")
-region = Rect2(0, 0, 13, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_4hlwt"]
-atlas = ExtResource("2_3fued")
-region = Rect2(16, 0, 13, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_08yf0"]
 atlas = ExtResource("2_3fued")
 region = Rect2(0, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_a8rql"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_3fued"]
 atlas = ExtResource("2_3fued")
 region = Rect2(16, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_d1ebw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_4hlwt"]
 atlas = ExtResource("2_3fued")
 region = Rect2(32, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_s6d6f"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8rql"]
 atlas = ExtResource("2_3fued")
 region = Rect2(48, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_kfekw"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_d1ebw"]
 atlas = ExtResource("2_3fued")
 region = Rect2(64, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_rkp6d"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_s6d6f"]
 atlas = ExtResource("2_3fued")
 region = Rect2(80, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_l728h"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_kfekw"]
 atlas = ExtResource("2_3fued")
 region = Rect2(96, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_nb35b"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_rkp6d"]
 atlas = ExtResource("2_3fued")
 region = Rect2(112, 0, 13, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_qvipt"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_l728h"]
 atlas = ExtResource("2_3fued")
 region = Rect2(128, 0, 13, 16)
 
@@ -52,18 +44,13 @@ region = Rect2(128, 0, 13, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_08yf0")
+}, {
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_3fued")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_4hlwt")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 2.0
-}, {
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_08yf0")
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_a8rql")
@@ -82,33 +69,112 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_l728h")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_nb35b")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_qvipt")
 }],
 "loop": 1,
-"name": &"fly",
+"name": &"default",
 "speed": 15.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_m740e"]
-size = Vector2(14, 14)
+size = Vector2(12, 12)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_m740e"]
-radius = 98.005104
+[sub_resource type="Animation" id="Animation_nb35b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-51.191074, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
-[node name="Bird" type="CharacterBody2D" unique_id=1024442346]
+[sub_resource type="Animation" id="Animation_qvipt"]
+resource_name = "fly"
+length = 4.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-120, 0), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("HitBox:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2, 4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-120, 0), Vector2(0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("AnimatedSprite2D:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 2, 4.0333333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xn7cw"]
+_data = {
+&"RESET": SubResource("Animation_nb35b"),
+&"fly": SubResource("Animation_qvipt")
+}
+
+[node name="Bird" type="Node2D" unique_id=633403041]
 script = ExtResource("1_3fued")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1224498459]
 sprite_frames = SubResource("SpriteFrames_dnn6h")
 autoplay = "default"
-frame_progress = 0.9674975
+frame_progress = 0.63995606
+flip_h = true
 
 [node name="HitBox" type="Area2D" parent="." unique_id=1300714292]
+position = Vector2(-51.191074, 0)
 collision_mask = 0
 script = ExtResource("3_a8rql")
 metadata/_custom_type_script = "uid://lpqdkoxny8i4"
@@ -116,15 +182,9 @@ metadata/_custom_type_script = "uid://lpqdkoxny8i4"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitBox" unique_id=710950272]
 shape = SubResource("RectangleShape2D_m740e")
 
-[node name="DetectionArea" type="Area2D" parent="." unique_id=1307684340]
-collision_layer = 2
-collision_mask = 2
+[node name="Marker2D" type="Marker2D" parent="." unique_id=360597002]
+position = Vector2(-120, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea" unique_id=1179106254]
-shape = SubResource("CircleShape2D_m740e")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1646817258]
-shape = SubResource("RectangleShape2D_m740e")
-
-[connection signal="body_entered" from="DetectionArea" to="." method="_on_detection_area_body_entered"]
-[connection signal="body_exited" from="DetectionArea" to="." method="_on_detection_area_body_exited"]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1461173724]
+libraries/ = SubResource("AnimationLibrary_xn7cw")
+autoplay = &"fly"
