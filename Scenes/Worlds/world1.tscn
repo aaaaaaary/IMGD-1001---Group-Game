@@ -23,7 +23,6 @@
 [ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/Obstacles/spike.tscn" id="20_esrfl"]
 [ext_resource type="PackedScene" uid="uid://bwd4fca6ckm4b" path="res://Scenes/Items/shell.tscn" id="20_ne3j1"]
 [ext_resource type="PackedScene" uid="uid://co85q1alpbcca" path="res://Scenes/Items/health_pickup.tscn" id="21_ne3j1"]
-[ext_resource type="PackedScene" uid="uid://fnt7ll1n5beq" path="res://Scenes/Obstacles/bird.tscn" id="22_1pq2e"]
 [ext_resource type="PackedScene" uid="uid://b3f2rn8v8mwde" path="res://Scenes/Obstacles/Cloud_Med.tscn" id="24_wdqcm"]
 [ext_resource type="PackedScene" uid="uid://cj5uud81uehe8" path="res://Scenes/Obstacles/cloud.tscn" id="25_04v7f"]
 [ext_resource type="PackedScene" uid="uid://vdd6l0wa5v12" path="res://Scenes/Obstacles/Cloud_LG.tscn" id="27_fxft3"]
@@ -979,9 +978,6 @@ autowrap_mode = 3
 [node name="HUD" parent="." unique_id=912362738 instance=ExtResource("14_wdqcm")]
 unique_name_in_owner = true
 
-[node name="Bird" parent="." unique_id=1024442346 instance=ExtResource("22_1pq2e")]
-position = Vector2(1969, -3137)
-
 [node name="Clouds" type="Node" parent="." unique_id=1108530848]
 
 [node name="Node2D" parent="Clouds" unique_id=172549863 instance=ExtResource("24_wdqcm")]
@@ -1006,31 +1002,31 @@ position = Vector2(2189, -3214)
 position = Vector2(2327, -3322)
 
 [node name="Node2D10" parent="Clouds" unique_id=663227738 instance=ExtResource("25_04v7f")]
-position = Vector2(2178, -3435)
+position = Vector2(2213, -3386)
 
 [node name="Node2D11" parent="Clouds" unique_id=707706799 instance=ExtResource("25_04v7f")]
 position = Vector2(2049, -3542)
 
 [node name="Node2D12" parent="Clouds" unique_id=2119692252 instance=ExtResource("25_04v7f")]
-position = Vector2(2157, -3662)
+position = Vector2(2176, -3621)
 
 [node name="Node2D13" parent="Clouds" unique_id=1215144970 instance=ExtResource("25_04v7f")]
-position = Vector2(2349, -3710)
+position = Vector2(2341, -3673)
 
 [node name="Node2D20" parent="Clouds" unique_id=649721120 instance=ExtResource("25_04v7f")]
 position = Vector2(3417, -3661)
 
 [node name="Node2D22" parent="Clouds" unique_id=1776709948 instance=ExtResource("25_04v7f")]
-position = Vector2(3581, -3710)
+position = Vector2(3559, -3697)
 
 [node name="Node2D27" parent="Clouds" unique_id=1089011710 instance=ExtResource("25_04v7f")]
-position = Vector2(4059, -3668)
+position = Vector2(4081, -3676)
 
 [node name="Node2D30" parent="Clouds" unique_id=677759058 instance=ExtResource("25_04v7f")]
 position = Vector2(4469, -3700)
 
 [node name="Node2D32" parent="Clouds" unique_id=313521528 instance=ExtResource("25_04v7f")]
-position = Vector2(4637, -3790)
+position = Vector2(4614, -3760)
 
 [node name="Node2D33" parent="Clouds" unique_id=1704820969 instance=ExtResource("25_04v7f")]
 position = Vector2(4744, -3697)
@@ -1042,7 +1038,7 @@ position = Vector2(4845, -3550)
 position = Vector2(4675, -3523)
 
 [node name="Node2D39" parent="Clouds" unique_id=1078513869 instance=ExtResource("25_04v7f")]
-position = Vector2(4197, -3491)
+position = Vector2(4193, -3423)
 
 [node name="Node2D40" parent="Clouds" unique_id=486401600 instance=ExtResource("25_04v7f")]
 position = Vector2(4317, -3230)
@@ -1054,7 +1050,7 @@ position = Vector2(4685, -3230)
 position = Vector2(4034, -3351)
 
 [node name="Node2D46" parent="Clouds" unique_id=1303610563 instance=ExtResource("25_04v7f")]
-position = Vector2(2476, -3283)
+position = Vector2(2478, -3273)
 
 [node name="Node2D47" parent="Clouds" unique_id=309395947 instance=ExtResource("25_04v7f")]
 position = Vector2(2637, -3358)
@@ -1081,7 +1077,7 @@ position = Vector2(3069, -3390)
 position = Vector2(2893, -3358)
 
 [node name="Node2D59" parent="Clouds" unique_id=1968972636 instance=ExtResource("25_04v7f")]
-position = Vector2(3216, -3730)
+position = Vector2(3266, -3691)
 
 [node name="Node2D60" parent="Clouds" unique_id=1260585514 instance=ExtResource("25_04v7f")]
 position = Vector2(3870, -3300)
@@ -1094,9 +1090,6 @@ position = Vector2(3833, -3662)
 
 [node name="Node2D9" parent="Clouds" unique_id=1193279319 instance=ExtResource("25_04v7f")]
 position = Vector2(2475, -3171)
-
-[node name="Node2D14" parent="Clouds" unique_id=1302728019 instance=ExtResource("25_04v7f")]
-position = Vector2(4268, -3699)
 
 [node name="Node2D15" parent="Clouds" unique_id=704865418 instance=ExtResource("25_04v7f")]
 position = Vector2(2364, -3526)
@@ -1115,6 +1108,12 @@ position = Vector2(2949, -3685)
 
 [node name="Node2D21" parent="Clouds" unique_id=615459701 instance=ExtResource("28_fxft3")]
 position = Vector2(4440, -3507)
+
+[node name="Node2D23" parent="Clouds" unique_id=550053773 instance=ExtResource("25_04v7f")]
+position = Vector2(2135, -3464)
+
+[node name="Node2D14" parent="Clouds" unique_id=465309824 instance=ExtResource("27_fxft3")]
+position = Vector2(4269, -3700)
 
 [node name="killzone" type="Area2D" parent="." unique_id=503420970]
 position = Vector2(3556, -878)
