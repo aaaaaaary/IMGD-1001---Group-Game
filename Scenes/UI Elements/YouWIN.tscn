@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://crln8wmgmld8r"]
+
+[ext_resource type="Script" uid="uid://bw5nbwnr61bnm" path="res://Scenes/UI Elements/you_win.gd" id="1_as4bt"]
+[ext_resource type="Texture2D" uid="uid://dk0eakjcex5b8" path="res://Assets/sprites/CONGRATS.png" id="2_i44fr"]
+[ext_resource type="FontFile" uid="uid://cdn2gcpjghsgv" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="3_n4xm5"]
+[ext_resource type="Texture2D" uid="uid://dsqavqtirx2t4" path="res://Assets/sprites/hud_spritesheet.png" id="4_4oj2s"]
+[ext_resource type="FontFile" uid="uid://dd0jonjoymli4" path="res://Assets/fonts/PixelifySans-Medium.ttf" id="5_ckcor"]
+[ext_resource type="Texture2D" uid="uid://cwtg3oqkcvkxa" path="res://Assets/sprites/Button.png" id="6_eux4i"]
+[ext_resource type="Texture2D" uid="uid://55rqae1ona6a" path="res://Assets/sprites/GreenButton.png" id="7_0evv8"]
+[ext_resource type="Texture2D" uid="uid://c4ebwarp75sx6" path="res://Assets/sprites/Copy of Button.png" id="8_yp2p5"]
+[ext_resource type="AudioStream" uid="uid://dukpc13esyf1p" path="res://Assets/sounds/click.mp3" id="9_guxpv"]
+[ext_resource type="AudioStream" uid="uid://7pnmyjjtd4yt" path="res://Assets/sounds/victory.mp3" id="10_eux4i"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_udwqn"]
+atlas = ExtResource("4_4oj2s")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_06xm5"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_udwqn")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pri5r"]
+texture = ExtResource("6_eux4i")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2f1ql"]
+texture = ExtResource("7_0evv8")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s3wfd"]
+texture = ExtResource("8_yp2p5")
+
+[node name="YouWin" type="Control" unique_id=974153643]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_as4bt")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=177220101]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_i44fr")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ShellCountLabel" type="Label" parent="." unique_id=327429173]
+layout_mode = 0
+offset_left = 732.0
+offset_top = 1019.0
+offset_right = 1282.0
+offset_bottom = 1058.0
+theme_override_colors/font_color = Color(0.049341694, 0.00095640466, 0.035838146, 1)
+theme_override_fonts/font = ExtResource("3_n4xm5")
+theme_override_font_sizes/font_size = 33
+
+[node name="ShellIcon2" type="AnimatedSprite2D" parent="." unique_id=475495684]
+position = Vector2(691.99994, 1011)
+scale = Vector2(5.4375, 6.375)
+sprite_frames = SubResource("SpriteFrames_06xm5")
+autoplay = "default"
+
+[node name="MainMenu" type="Button" parent="." unique_id=955416040]
+layout_mode = 0
+offset_left = 1539.0
+offset_top = 31.0
+offset_right = 1897.0
+offset_bottom = 112.0
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("5_ckcor")
+theme_override_font_sizes/font_size = 53
+theme_override_styles/normal = SubResource("StyleBoxTexture_pri5r")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_2f1ql")
+theme_override_styles/hover = SubResource("StyleBoxTexture_s3wfd")
+text = "Main   Menu"
+
+[node name="click" type="AudioStreamPlayer2D" parent="." unique_id=1790858142]
+position = Vector2(393, 236)
+stream = ExtResource("9_guxpv")
+volume_db = 1.292
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=690211763]
+stream = ExtResource("10_eux4i")
+volume_db = -9.324
+autoplay = true
+
+[connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]
