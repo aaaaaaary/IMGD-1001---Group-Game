@@ -3,7 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://c4k430e7mkdd8" path="res://Assets/sprites/world1_tileset.png" id="1_a6qvh"]
 [ext_resource type="Script" uid="uid://dodmy6o21s0bn" path="res://Scripts/game_manager.gd" id="1_f4idf"]
 [ext_resource type="PackedScene" uid="uid://dbssv3yx2xxja" path="res://Scenes/player.tscn" id="3_ed5bu"]
-[ext_resource type="PackedScene" uid="uid://dlc5h53clp3op" path="res://Scenes/Obstacles/TESTslime.tscn" id="4_a6qvh"]
 [ext_resource type="Script" uid="uid://d13y8oodvohy1" path="res://Scripts/Quests/q_tutorial.gd" id="5_00gsy"]
 [ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/Obstacles/spike.tscn" id="5_ed5bu"]
 [ext_resource type="Texture2D" uid="uid://docrl0lgf7rg6" path="res://Assets/sprites/quest_spritesheet.png" id="6_f4idf"]
@@ -16,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://f1dpmyagsfr4" path="res://Scenes/HUD Elements/hud.tscn" id="13_65i65"]
 [ext_resource type="PackedScene" uid="uid://b5qdrgf2lh8r5" path="res://Scenes/Items/portal.tscn" id="14_0wdrf"]
 [ext_resource type="Script" uid="uid://bwaru16tlt54c" path="res://Scripts/Portals/portal_to_w1.gd" id="15_00gsy"]
+[ext_resource type="PackedScene" uid="uid://0ukvrvhdqohw" path="res://Scenes/Obstacles/bat.tscn" id="16_00gsy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_65i65"]
 texture = ExtResource("1_a6qvh")
@@ -392,10 +392,6 @@ script = ExtResource("15_00gsy")
 z_index = 5
 position = Vector2(565, -218)
 
-[node name="Slime" parent="." unique_id=633403041 instance=ExtResource("4_a6qvh")]
-z_index = 2
-position = Vector2(820, -215)
-
 [node name="Text" type="Node" parent="." unique_id=386562963]
 
 [node name="Panel" type="Panel" parent="Text" unique_id=1732842214]
@@ -553,6 +549,8 @@ E to interact"
 horizontal_alignment = 1
 autowrap_mode = 2
 
+[node name="Enemies" type="Node" parent="." unique_id=1467596610]
+
 [node name="Shells" type="Node" parent="." unique_id=529748395]
 
 [node name="Shell" parent="Shells" unique_id=695075366 instance=ExtResource("9_00gsy")]
@@ -647,6 +645,12 @@ metadata/_edit_use_anchors_ = true
 
 [node name="HUD" parent="." unique_id=912362738 instance=ExtResource("13_65i65")]
 unique_name_in_owner = true
+
+[node name="Bird" parent="." unique_id=1024442346 instance=ExtResource("16_00gsy")]
+position = Vector2(1025, -523)
+
+[node name="Bird2" parent="." unique_id=1076897091 instance=ExtResource("16_00gsy")]
+position = Vector2(1483, -797)
 
 [connection signal="body_entered" from="Portal" to="Portal" method="_on_body_entered"]
 [connection signal="body_entered" from="NPCS/Tutorial" to="NPCS/Tutorial" method="_on_body_entered"]
