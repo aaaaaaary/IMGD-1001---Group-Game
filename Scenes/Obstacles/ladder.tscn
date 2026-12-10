@@ -2,7 +2,17 @@
 
 [ext_resource type="Texture2D" uid="uid://cind0c4pam3sj" path="res://Assets/sprites/ladder.png" id="1_y0sm4"]
 
-[node name="Node2D" type="Area2D" unique_id=1250599908]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjkq6"]
+size = Vector2(73.07693, 144.11765)
+
+[node name="Ladder" type="Area2D" unique_id=181777765]
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=755503103]
+z_index = -2
+scale = Vector2(0.26, 0.34)
 texture = ExtResource("1_y0sm4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=818785852]
+position = Vector2(-0.49999976, 1.500001)
+scale = Vector2(0.26, 0.34)
+shape = SubResource("RectangleShape2D_bjkq6")
