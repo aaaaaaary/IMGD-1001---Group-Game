@@ -11,7 +11,8 @@ const SPEED = 110.0
 const JUMP_VELOCITY = -300.0
 const DASH_SPEED = 200.0
 const DASH_TIME = 0.4
-const CLIMB_SPEED = 90.0
+const CLIMB_SPEED = 150.0
+
 
 # jump variables
 var jump_count = 0 
@@ -30,9 +31,9 @@ var respawn_point: Vector2
 var is_dead = false
 
 # fall damage variables
-const FALL_DAMAGE_HEIGHT_1: float = 100.0;
-const FALL_DAMAGE_HEIGHT_2: float = 200.0;
-const FALL_DAMAGE_HEIGHT_3: float = 300.0;
+const FALL_DAMAGE_HEIGHT_1: float = 200.0;
+const FALL_DAMAGE_HEIGHT_2: float = 400.0;
+const FALL_DAMAGE_HEIGHT_3: float = 600.0;
 var was_in_air: bool = false
 var fall_start_y: float = 0.0
 
@@ -153,12 +154,13 @@ func _on_health_depleted() -> void:
 
 	is_dead = true
 	print("You died!")
+	die_sound.play()
+	print("Death sound playing: ", die_sound.playing)
 	set_physics_process(false)
 	animated_sprite.play("death")
 	Engine.time_scale = 0.5
 	death_timer.wait_time = 0.6
 	death_timer.start()
-	die_sound.play()
 
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1.0

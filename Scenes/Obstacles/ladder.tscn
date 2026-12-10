@@ -2,15 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://cind0c4pam3sj" path="res://Assets/sprites/ladder.png" id="1_y0sm4"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_bjkq6"]
-size = Vector2(99, 170)
-
 [node name="Node2D" type="Area2D" unique_id=1250599908]
 z_index = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=755503103]
 texture = ExtResource("1_y0sm4")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=114126464]
-position = Vector2(1.5, 2)
-shape = SubResource("RectangleShape2D_bjkq6")

@@ -361,6 +361,7 @@ volume_db = 0.75
 
 [node name="die" type="AudioStreamPlayer2D" parent="." unique_id=322855901]
 stream = ExtResource("7_8erm5")
+max_distance = 10000.0
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=1567501528 node_paths=PackedStringArray("health")]
 collision_layer = 0

@@ -10,13 +10,13 @@ var pickaxe:= load("res://Scenes/Items/pickaxe.tscn")
 var new_pick
 
 
-var dialogue_start: Array[String] = ["placeholder"]
-var choices: Array[String] = ["accept", "decline"]
+var dialogue_start: Array[String] = ["Hey there.", "I uh, I kinda lost my pickaxe.", "At the bottom of this cave.", "I've seen the moves you've got, think you can grab it for me?"]
+var choices: Array[String] = ["Help the goblin miner.", "No thanks."]
 
-var dialogue_accept: Array[String] = ["placeholder"]
-var dialogue_decline: Array[String] = ["placeholder"]
+var dialogue_accept: Array[String] = ["Thanks pal.","Should be alllllll the way at the bottom."]
+var dialogue_decline: Array[String] = ["Worth a shot.", "I'll be here if you change your mind.", "Waitin' patiently."]
 
-var dialogue_complete: Array[String] = ["placeholder"]
+var dialogue_complete: Array[String] = ["Ah feels good to have the ol' girl back.", "Now I can get back to mining.", "Yknow, because I'm a miner and such.", "Thanks."]
 
 func _ready() -> void:
 	rep_label.text = str(quest.reputation_requirement)
