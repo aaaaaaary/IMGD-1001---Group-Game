@@ -1026,16 +1026,16 @@ position = Vector2(4081, -3676)
 position = Vector2(4469, -3700)
 
 [node name="Node2D32" parent="Clouds" unique_id=313521528 instance=ExtResource("25_04v7f")]
-position = Vector2(4614, -3760)
+position = Vector2(4616, -3733)
 
 [node name="Node2D33" parent="Clouds" unique_id=1704820969 instance=ExtResource("25_04v7f")]
-position = Vector2(4744, -3697)
+position = Vector2(4748, -3656)
 
 [node name="Node2D34" parent="Clouds" unique_id=740248843 instance=ExtResource("25_04v7f")]
 position = Vector2(4845, -3550)
 
 [node name="Node2D35" parent="Clouds" unique_id=1385895466 instance=ExtResource("25_04v7f")]
-position = Vector2(4675, -3523)
+position = Vector2(4700, -3525)
 
 [node name="Node2D39" parent="Clouds" unique_id=1078513869 instance=ExtResource("25_04v7f")]
 position = Vector2(4193, -3423)
