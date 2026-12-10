@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crln8wmgmld8r"]
 
-[ext_resource type="Script" uid="uid://bw5nbwnr61bnm" path="res://Scenes/UI Elements/you_win.gd" id="1_as4bt"]
+[ext_resource type="Script" uid="uid://bw5nbwnr61bnm" path="res://Scripts/Worlds/you_win.gd" id="1_as4bt"]
 [ext_resource type="Texture2D" uid="uid://dk0eakjcex5b8" path="res://Assets/sprites/CONGRATS.png" id="2_i44fr"]
 [ext_resource type="FontFile" uid="uid://cdn2gcpjghsgv" path="res://Assets/fonts/PixelOperator8-Bold.ttf" id="3_n4xm5"]
 [ext_resource type="Texture2D" uid="uid://dsqavqtirx2t4" path="res://Assets/sprites/hud_spritesheet.png" id="4_4oj2s"]

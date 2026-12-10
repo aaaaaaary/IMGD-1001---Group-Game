@@ -14,13 +14,13 @@ var scroll := load("res://Scenes/Items/scroll.tscn")
 var new_scroll
 
 
-var dialogue_start: Array[String] = ["placeholder"]
-var choices: Array[String] = ["accept", "decline"]
+var dialogue_start: Array[String] = ["Hello there, deary.", "I want to make a very special potion for a very special someone, but I lost the recipe.", "Would you mind helping me find the recipe? It would mean oh so much to me."]
+var choices: Array[String] = ["Help the old witch (hat) find the potion recipe.", "Walk away."]
 
-var dialogue_accept: Array[String] = ["placeholder"]
-var dialogue_decline: Array[String] = ["placeholder"]
+var dialogue_accept: Array[String] = ["Yes, yes. Thank you deary."]
+var dialogue_decline: Array[String] = ["Oh, that's too bad, deary."]
 
-var dialogue_complete: Array[String] = ["placeholder"]
+var dialogue_complete: Array[String] = ["You've been oh so helpful.", "I will remember your kindness and worthiness.", "I am off to deliver this potion now."]
 
 func _ready() -> void:
 	rep_label.text = str(quest.reputation_requirement)

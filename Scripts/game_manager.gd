@@ -8,6 +8,7 @@ extends Node
 func _ready():
 	reputation.text = str(GameState.reputation)
 	health.text = str(player.get_node("Health").get_max_health())
+	collectibles.text = str(GameState.collectibles)
 
 func update_reputation(value: int):
 	GameState.reputation += value

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://3gck2bv6xsm"]
 
-[ext_resource type="Script" uid="uid://14qhiwai6ckn" path="res://Scripts/killzone.gd" id="1_jvagm"]
+[ext_resource type="Script" uid="uid://14qhiwai6ckn" path="res://Scripts/Obstacles/killzone.gd" id="1_jvagm"]
 [ext_resource type="AudioStream" uid="uid://lqp2yxnq4k7j" path="res://Assets/sounds/die.mp3" id="2_iyfga"]
 
 [node name="Killzone" type="Area2D" unique_id=1625311113]

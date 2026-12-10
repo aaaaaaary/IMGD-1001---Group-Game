@@ -1,24 +1,7 @@
-extends CharacterBody2D
+extends Node2D
 
-var speed = 50
-var chase_player = false
-var player = null
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 
-func _physics_process(delta: float) -> void:
-	if chase_player:
-		position.x += (player.position.x - position.x) / speed
-		position.y += (player.position.y - position.y) / (speed*2)
-		$AnimatedSprite2D.play("fly")
-	else:
-		$AnimatedSprite2D.play("default")
-
-
-func _on_detection_area_body_entered(body: Node2D) -> void:
-	player = body
-	chase_player = true
-
-
-func _on_detection_area_body_exited(body: Node2D) -> void:
-	player = null 
-	chase_player = false
+func _ready() -> void:
+	animation_player.seek(randf_range(0, animation_player.current_animation_length))
