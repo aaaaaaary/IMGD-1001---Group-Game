@@ -167,6 +167,7 @@ func _on_timer_timeout() -> void:
 	death_timer.stop()
 	global_position = respawn_point
 	health.set_health(health.get_max_health())
+	%GameManager.update_health(health.get_health())
 	velocity = Vector2.ZERO
 	dashing = false
 	dash_timer = 0.0

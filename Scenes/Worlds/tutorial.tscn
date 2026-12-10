@@ -552,6 +552,12 @@ autowrap_mode = 2
 
 [node name="Enemies" type="Node" parent="." unique_id=1467596610]
 
+[node name="Bat" parent="Enemies" unique_id=633403041 instance=ExtResource("16_f4idf")]
+position = Vector2(1658, -710)
+
+[node name="Bat2" parent="Enemies" unique_id=94738918 instance=ExtResource("17_mvt4t")]
+position = Vector2(2030, -871)
+
 [node name="Shells" type="Node" parent="." unique_id=529748395]
 
 [node name="Shell" parent="Shells" unique_id=695075366 instance=ExtResource("9_00gsy")]
@@ -646,12 +652,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="HUD" parent="." unique_id=912362738 instance=ExtResource("13_65i65")]
 unique_name_in_owner = true
-
-[node name="Bat" parent="." unique_id=633403041 instance=ExtResource("16_f4idf")]
-position = Vector2(1656, -716)
-
-[node name="Bat2" parent="." unique_id=94738918 instance=ExtResource("17_mvt4t")]
-position = Vector2(2028, -877)
 
 [connection signal="body_entered" from="Portal" to="Portal" method="_on_body_entered"]
 [connection signal="body_entered" from="NPCS/Tutorial" to="NPCS/Tutorial" method="_on_body_entered"]
