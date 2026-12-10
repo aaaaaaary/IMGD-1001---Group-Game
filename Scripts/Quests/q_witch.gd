@@ -5,6 +5,11 @@ extends Area2D
 @onready var dialogue_manager: CanvasLayer = %DialogueManager
 @onready var dialogue_choices: CanvasLayer = $DialogueChoices
 
+@onready var portal: Area2D = $"../../Portals/ToCastle"
+@onready var bridge_up: TileMapLayer = $"../../Bridge up"
+@onready var bridge_down: TileMapLayer = $"../../Bridge Down"
+
+
 var scroll := load("res://Scenes/Items/scroll.tscn")
 var new_scroll
 
@@ -35,6 +40,9 @@ func _on_body_entered(body: Node2D) -> void:
 				dialogue_manager.start_dialogue(dialogue_complete);
 				quest.finish_quest()
 				rep_label.queue_free()
+				portal.visible = true
+				bridge_down.visible = true
+				bridge_up.visible = false
 
 
 

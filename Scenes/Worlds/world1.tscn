@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c00t50la8nvh7" path="res://Scripts/Quests/q_template.gd" id="5_1gvc2"]
 [ext_resource type="Texture2D" uid="uid://docrl0lgf7rg6" path="res://Assets/sprites/quest_spritesheet.png" id="6_c3x7a"]
 [ext_resource type="Script" uid="uid://bxdoyr2fusda7" path="res://Scripts/Quests/fetch_quest.gd" id="7_3s48o"]
+[ext_resource type="Script" uid="uid://dqblndjmj0hjo" path="res://Scripts/Portals/portal_to_castle.gd" id="7_p7mtr"]
 [ext_resource type="Script" uid="uid://xova73lg2gyk" path="res://Scripts/Quests/timed_quest.gd" id="8_jmy8i"]
 [ext_resource type="FontFile" uid="uid://0vgtjh4nnnvw" path="res://Assets/fonts/PixelOperator8.ttf" id="9_esrfl"]
 [ext_resource type="PackedScene" uid="uid://b2bsmmo3cm6qn" path="res://Scenes/HUD Elements/dialogue_choices.tscn" id="10_ne3j1"]
@@ -21,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://byk0onlh43ltg" path="res://Scenes/Obstacles/spike.tscn" id="20_esrfl"]
 [ext_resource type="PackedScene" uid="uid://bwd4fca6ckm4b" path="res://Scenes/Items/shell.tscn" id="20_ne3j1"]
 [ext_resource type="PackedScene" uid="uid://co85q1alpbcca" path="res://Scenes/Items/health_pickup.tscn" id="21_ne3j1"]
+[ext_resource type="PackedScene" uid="uid://fnt7ll1n5beq" path="res://Scenes/Obstacles/bird.tscn" id="22_1pq2e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1pq2e"]
 texture = ExtResource("1_rro2w")
@@ -527,6 +529,7 @@ tile_map_data = PackedByteArray("AAAeAagAAAAFAAcAAAAeAakAAAAFAAcAAAAeAaoAAAAFAAc
 tile_set = SubResource("TileSet_8tn5n")
 
 [node name="Bridge Down" type="TileMapLayer" parent="." unique_id=697799255]
+visible = false
 position = Vector2(1956, -4587)
 tile_map_data = PackedByteArray("AAAdAa8AAAAFAAcAAFAcAa8AAAAFAAcAAFAbAa8AAAAFAAcAAFAaAa8AAAAFAAcAAFAZAa8AAAAFAAcAAFAYAa8AAAAFAAcAAFAXAa8AAAAFAAcAAFA=")
 tile_set = SubResource("TileSet_8tn5n")
@@ -559,6 +562,10 @@ tile_set = SubResource("TileSet_3p56h")
 visible = false
 position = Vector2(1086, -1764)
 script = ExtResource("19_esrfl")
+
+[node name="ToCastle" parent="Portals" unique_id=2061056021 instance=ExtResource("18_jmy8i")]
+position = Vector2(6542, -1793)
+script = ExtResource("7_p7mtr")
 
 [node name="FromTutorial" parent="Portals" unique_id=2010598143 instance=ExtResource("18_jmy8i")]
 position = Vector2(1060, -3044)
@@ -986,9 +993,9 @@ offset_bottom = 23.0
 text = "witch"
 
 [node name="Panel3" type="Panel" parent="." unique_id=290641435]
-offset_left = 6400.0
+offset_left = 6361.0
 offset_top = -1822.0
-offset_right = 6440.0
+offset_right = 6401.0
 offset_bottom = -1782.0
 
 [node name="Label" type="Label" parent="Panel3" unique_id=1189424773]
@@ -997,19 +1004,11 @@ offset_right = 40.0
 offset_bottom = 23.0
 text = "baker"
 
-[node name="Panel4" type="Panel" parent="." unique_id=1329300303]
-offset_left = 1060.0
-offset_top = -1790.0
-offset_right = 1100.0
-offset_bottom = -1750.0
-
-[node name="Label" type="Label" parent="Panel4" unique_id=1233416686]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "child"
+[node name="Bird" parent="." unique_id=1024442346 instance=ExtResource("22_1pq2e")]
+position = Vector2(1969, -3137)
 
 [connection signal="body_entered" from="Portals/ToTutorial" to="Portals/ToTutorial" method="_on_body_entered"]
+[connection signal="body_entered" from="Portals/ToCastle" to="Portals/ToCastle" method="_on_body_entered"]
 [connection signal="body_entered" from="NPCs/TemplateQuest" to="NPCs/TemplateQuest" method="_on_body_entered"]
 [connection signal="timeout" from="NPCs/TemplateQuest/Timer" to="NPCs/TemplateQuest" method="_on_timer_timeout"]
 [connection signal="SELECTED" from="NPCs/TemplateQuest/DialogueChoices" to="NPCs/TemplateQuest" method="_on_dialogue_choices_selected"]
