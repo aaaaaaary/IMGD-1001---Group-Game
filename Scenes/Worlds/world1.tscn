@@ -184,44 +184,6 @@ _data = {
 &"move": SubResource("Animation_evu4m")
 }
 
-[sub_resource type="Animation" id="Animation_i2j3b"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(2636, -3682)]
-}
-
-[sub_resource type="Animation" id="Animation_oaalc"]
-resource_name = "move"
-length = 8.0
-loop_mode = 1
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 4, 7.9666667),
-"transitions": PackedFloat32Array(1, 1, 1),
-"update": 0,
-"values": [Vector2(2748, -3682), Vector2(2427, -3682), Vector2(2748, -3682)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_g3rnw"]
-_data = {
-&"RESET": SubResource("Animation_i2j3b"),
-&"move": SubResource("Animation_oaalc")
-}
-
 [sub_resource type="Animation" id="Animation_jy2go"]
 length = 0.001
 tracks/0/type = "value"
@@ -643,13 +605,6 @@ position = Vector2(3104, -3682)
 libraries/ = SubResource("AnimationLibrary_jy2go")
 autoplay = &"move"
 
-[node name="Node2D24" parent="Clouds" unique_id=1005908479 instance=ExtResource("25_04v7f")]
-position = Vector2(2636, -3682)
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Clouds/Node2D24" unique_id=420345074]
-libraries/ = SubResource("AnimationLibrary_g3rnw")
-autoplay = &"move"
-
 [node name="Node2D20" parent="Clouds" unique_id=649721120 instance=ExtResource("25_04v7f")]
 position = Vector2(3417, -3661)
 
@@ -728,7 +683,7 @@ position = Vector2(3069, -3390)
 position = Vector2(2893, -3358)
 
 [node name="Node2D59" parent="Clouds" unique_id=1968972636 instance=ExtResource("25_04v7f")]
-position = Vector2(3266, -3691)
+position = Vector2(3235, -3690)
 
 [node name="Node2D60" parent="Clouds" unique_id=1260585514 instance=ExtResource("25_04v7f")]
 position = Vector2(3870, -3300)
@@ -1353,6 +1308,12 @@ z_index = 10
 position = Vector2(5, -6)
 tile_map_data = PackedByteArray("AABKAEH/AAAHAAMAAABGAEH/AAAHAAMAAAA=")
 tile_set = SubResource("TileSet_jy2go")
+
+[node name="Node2D" parent="." unique_id=1434776957 instance=ExtResource("27_fxft3")]
+position = Vector2(2539, -3686)
+
+[node name="Node2D2" parent="." unique_id=212646240 instance=ExtResource("24_wdqcm")]
+position = Vector2(2733, -3649)
 
 [connection signal="body_entered" from="Portals/ToTutorial" to="Portals/ToTutorial" method="_on_body_entered"]
 [connection signal="body_entered" from="Portals/ToCastle" to="Portals/ToCastle" method="_on_body_entered"]
