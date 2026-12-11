@@ -51,6 +51,9 @@ func is_on_ladder() -> bool:
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
+
 	if is_on_ladder():
 		if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
 			is_climbing = true
@@ -60,6 +63,8 @@ func _physics_process(delta: float) -> void:
 		is_climbing = false
 
 	if is_climbing:
+		was_in_air = false
+		fall_start_y = global_position.y
 		velocity.y = 0
 
 		if Input.is_physical_key_pressed(KEY_W) or Input.is_physical_key_pressed(KEY_UP):
@@ -72,6 +77,7 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 		
+		
 	# Add the gravity.
 	if not is_on_floor():
 		if !was_in_air:
@@ -82,16 +88,20 @@ func _physics_process(delta: float) -> void:
 		
 	if is_on_floor():
 		jump_count=0
-		
+
 		if was_in_air:
-			var fall_distance: float = abs(fall_start_y - global_position.y)
+			var fall_distance: float = maxf(0.0, global_position.y - fall_start_y)
+			was_in_air = false
+
 			if fall_distance >= FALL_DAMAGE_HEIGHT_3:
 				health.set_health(health.get_health() - 3)
-			if fall_distance >= FALL_DAMAGE_HEIGHT_2:
+			elif fall_distance >= FALL_DAMAGE_HEIGHT_2:
 				health.set_health(health.get_health() - 2)
-			if fall_distance >= FALL_DAMAGE_HEIGHT_1:
+			elif fall_distance >= FALL_DAMAGE_HEIGHT_1:
 				health.set_health(health.get_health() - 1)
-			was_in_air = false
+
+			if is_dead:
+				return
 		
 		
 	if cooldown_timer > 0:
@@ -174,5 +184,7 @@ func _on_timer_timeout() -> void:
 	jump_count = 0
 	is_dead = false
 	is_climbing = false
+	was_in_air = false
+	fall_start_y = global_position.y
 	animated_sprite.play("idle")
 	set_physics_process(true)
