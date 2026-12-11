@@ -29,17 +29,18 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player") && get_tree().get_node_count_in_group("CurrentQuest") == 0:
+	if body.is_in_group("Player"):
 		if GameState.reputation >= quest.reputation_requirement:
 			if quest.quest_status == quest.QuestStatus.available:
-				if retry:
-					dialogue_manager.start_dialogue(dialogue_start_2)
-				else:
-					dialogue_manager.start_dialogue(dialogue_start);
-				await dialogue_manager.get_node("DialogueBox").visibility_changed
-				get_tree().paused = true;
-				dialogue_choices.visible = true;
-				dialogue_choices.set_choices(choices);
+				if get_tree().get_node_count_in_group("CurrentQuest") == 0:
+					if retry:
+						dialogue_manager.start_dialogue(dialogue_start_2)
+					else:
+						dialogue_manager.start_dialogue(dialogue_start);
+					await dialogue_manager.get_node("DialogueBox").visibility_changed
+					get_tree().paused = true;
+					dialogue_choices.visible = true;
+					dialogue_choices.set_choices(choices);
 					
 			if quest.quest_status == quest.QuestStatus.reached_goal:
 				timer.stop()

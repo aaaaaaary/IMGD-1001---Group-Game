@@ -44,9 +44,10 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player") && get_tree().get_node_count_in_group("CurrentQuest") == 0:
+	if body.is_in_group("Player"):
 		if GameState.reputation >= current_quest.reputation_requirement:
 			if current_quest.quest_status == current_quest.QuestStatus.available:
+				if get_tree().get_node_count_in_group("CurrentQuest") == 0:
 					if quest_stage == 1:
 						dialogue_manager.start_dialogue(flower_start)
 					if quest_stage == 2:

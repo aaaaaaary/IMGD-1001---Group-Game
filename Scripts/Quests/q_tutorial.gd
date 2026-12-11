@@ -21,8 +21,9 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player") && get_tree().get_node_count_in_group("CurrentQuest") == 0:
+	if body.is_in_group("Player"):
 		if quest.quest_status == quest.QuestStatus.available:
+			if get_tree().get_node_count_in_group("CurrentQuest") == 0:
 				dialogue_manager.start_dialogue(dialogue_start);
 				await dialogue_manager.get_node("DialogueBox").visibility_changed
 				get_tree().paused = true;
