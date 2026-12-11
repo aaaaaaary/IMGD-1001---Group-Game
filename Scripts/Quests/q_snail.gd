@@ -5,12 +5,15 @@ extends Area2D
 @onready var rep_label: Label = $RepLabel
 @onready var dialogue_manager: CanvasLayer = %DialogueManager
 @onready var dialogue_choices: CanvasLayer = $DialogueChoices
+@onready var teleport: Marker2D = $Teleport
+@onready var npc_spawn: Marker2D = $NPC_Spawn
+
 
 var flag := load("res://Scenes/Items/flag.tscn")
 var new_flag
 
 
-var dialogue_start: Array[String] = ["Hey you! Yeah you!", "I'm the fastest guy around.", "My personal best from here to the other side of the plateau is [TIMER] seconds.", "I bet you couldn't beat that."]
+var dialogue_start: Array[String] = ["Hey you! Yeah you!", "I'm the fastest guy around.", "My personal best from here to the other side of the plateau is 55 seconds.", "I bet you couldn't beat that."]
 var choices: Array[String] = ["I could beat you.", "Wow."]
 
 var dialogue_accept: Array[String] = ["You could beat me? Yeah right!", "But if you insist, let's see what you've got."]
@@ -52,6 +55,9 @@ func _on_dialogue_choices_selected(index: Variant) -> void:
 		add_child(new_flag)
 		new_flag.position = $SpawnPoint.position
 		new_flag.quest = quest
+		$Sprite2D.position = teleport.position
+		$CollisionShape2D.position = teleport.position
+		rep_label.visible = false
 	if(index == 1):
 		dialogue_manager.start_dialogue(dialogue_decline);
 
@@ -60,4 +66,8 @@ func _on_dialogue_choices_selected(index: Variant) -> void:
 func _on_timer_timeout() -> void:
 	timer.stop()
 	quest.restart_quest()
-	new_flag.queue_free()
+	rep_label.visible = true
+	if quest.quest_status == quest.QuestStatus.started:
+		new_flag.queue_free()
+	$Sprite2D.position = npc_spawn.position
+	$CollisionShape2D.position = npc_spawn.position
