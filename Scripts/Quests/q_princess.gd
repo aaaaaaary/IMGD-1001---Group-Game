@@ -22,7 +22,7 @@ var choices: Array[String] = ["You do not get a choice here, you will help the p
 
 var dialogue_accept: Array[String] = ["You find the antedote for me, I'll be waiting at the end of this room.", "How will I get there?", "Obviously I can teleport using my princess powers.", "Why don't I get it myself?", "STOP ASKING QUESTIONS!"]
 
-var dialogue_complete: Array[String] = ["placeholder"]
+var dialogue_complete: Array[String] = ["Oh thank you! I feel so much better now!", "You have been an incredible help to me and the people of my village.", "Good luck on your future adventures, outcast."]
 
 func _ready() -> void:
 	rep_label.text = str(quest.reputation_requirement)
