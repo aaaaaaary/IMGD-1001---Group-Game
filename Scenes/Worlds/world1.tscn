@@ -575,6 +575,7 @@ visible = false
 position = Vector2(1956, -4587)
 tile_map_data = PackedByteArray("AAAdAa8AAAAFAAcAAFAcAa8AAAAFAAcAAFAbAa8AAAAFAAcAAFAaAa8AAAAFAAcAAFAZAa8AAAAFAAcAAFAYAa8AAAAFAAcAAFAXAa8AAAAFAAcAAFA=")
 tile_set = SubResource("TileSet_8tn5n")
+collision_enabled = false
 
 [node name="Player" parent="." unique_id=77615461 instance=ExtResource("4_akiqv")]
 z_index = 5
@@ -1076,7 +1077,7 @@ position = Vector2(12.5, -2.5)
 script = ExtResource("7_3s48o")
 quest_name = "Witch's Brew"
 quest_description = "Find the recipe scroll for the witch."
-reached_goal_text = "Retrun teh scroll to the witch."
+reached_goal_text = "Return the scroll to the witch."
 reputation_requirement = 10
 reputation = 5
 metadata/_custom_type_script = "uid://bxdoyr2fusda7"

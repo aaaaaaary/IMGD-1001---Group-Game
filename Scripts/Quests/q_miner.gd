@@ -23,8 +23,7 @@ func _ready() -> void:
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"):
-		
+	if body.is_in_group("Player") && get_tree().get_node_count_in_group("CurrentQuest") == 0:
 		if GameState.reputation >= quest.reputation_requirement:
 			if quest.quest_status == quest.QuestStatus.available:
 					dialogue_manager.start_dialogue(dialogue_start);

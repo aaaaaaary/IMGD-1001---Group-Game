@@ -20,14 +20,14 @@ var choices: Array[String] = ["Help the old witch (hat) find the potion recipe."
 var dialogue_accept: Array[String] = ["Yes, yes. Thank you deary."]
 var dialogue_decline: Array[String] = ["Oh, that's too bad, deary."]
 
-var dialogue_complete: Array[String] = ["You've been oh so helpful.", "I will remember your kindness and worthiness.", "I am off to deliver this potion now."]
+var dialogue_complete: Array[String] = ["You've been oh so helpful.", "I will remember your kindness and worthiness.", "I think I hear the castle bridge coming down.", "I am off to deliver this potion now.", "[You can now enter the castle]"]
 
 func _ready() -> void:
 	rep_label.text = str(quest.reputation_requirement)
 
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Player"):
+	if body.is_in_group("Player") && get_tree().get_node_count_in_group("CurrentQuest") == 0:
 		if GameState.reputation >= quest.reputation_requirement:
 			if quest.quest_status == quest.QuestStatus.available:
 					dialogue_manager.start_dialogue(dialogue_start);
@@ -42,7 +42,9 @@ func _on_body_entered(body: Node2D) -> void:
 				rep_label.queue_free()
 				portal.visible = true
 				bridge_down.visible = true
+				bridge_down.collision_enabled = true
 				bridge_up.visible = false
+				bridge_up.collision_enabled = false
 
 
 
