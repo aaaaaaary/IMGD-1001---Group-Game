@@ -36,7 +36,22 @@ offset_bottom = 1036.0
 theme_override_constants/paragraph_separation = 8
 theme_override_fonts/normal_font = ExtResource("2_xdwxp")
 theme_override_font_sizes/normal_font_size = 48
-text = "Version 1.4
+text = "Version 1.5
+> Implemented Enemies: Bird & Bat
+> Added Fall Damage
+> Adding Moving Platforms
+> Added Climbing Mechanics
+> Polished Tutorial Level
+> Finished Main World
+> Implemented Final Level
+> Added Ending Scene
+> Added Collectibles: Snail Shells
+> Added Health Pickups
+> Updated Sprites and Tilesets
+> Fixed Quest Bugs
+> Fixed Spelling Mistakes
+
+Version 1.4
 > Updated Tutorial Design
 > Began Implementing Main World (unfinished)
 > Added Teleport between Tutorial and Main World

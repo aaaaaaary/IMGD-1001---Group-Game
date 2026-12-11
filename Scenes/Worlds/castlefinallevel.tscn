@@ -998,6 +998,7 @@ position = Vector2(3377, 243)
 shape = SubResource("RectangleShape2D_y6npb")
 
 [node name="castlemusic" type="AudioStreamPlayer" parent="." unique_id=583691206]
+process_mode = 3
 stream = ExtResource("19_j5u2a")
 volume_db = -25.654
 autoplay = true
