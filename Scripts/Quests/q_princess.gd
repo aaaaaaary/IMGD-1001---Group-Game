@@ -10,7 +10,7 @@ extends Area2D
 @onready var portal: Area2D = $"../../Portals/ToEnd"
 
 
-var template_item := load("res://Scenes/Items/sign_wife.tscn")
+var template_item := load("res://Scenes/Items/antidote.tscn")
 var new_item
 
 var retry = false
