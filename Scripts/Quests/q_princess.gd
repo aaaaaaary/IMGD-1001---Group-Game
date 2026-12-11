@@ -72,7 +72,8 @@ func _on_timer_timeout() -> void:
 	retry = true
 	timer.stop()
 	quest.restart_quest()
-	new_item.queue_free()
+	if quest.quest_status == quest.QuestStatus.started:
+		new_item.queue_free()
 	$Sprite2D.position = spawn_position.position
 	$CollisionShape2D.position = spawn_position.position
 	rep_label.visible = true

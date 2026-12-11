@@ -113,4 +113,5 @@ func _on_dialogue_choices_selected(index: Variant) -> void:
 func _on_milk_timer_timeout() -> void:
 	timer.stop()
 	current_quest.restart_quest()
-	new_milk.queue_free()
+	if milk_quest.quest_status == milk_quest.QuestStatus.started:
+		new_milk.queue_free()
